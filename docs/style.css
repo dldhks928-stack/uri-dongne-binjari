@@ -27,3 +27,5 @@ dd{margin:0}
 .official{align-self:flex-start;margin-top:auto;background:#164b3c;color:white;border-radius:.5rem;padding:.65rem .8rem;font-weight:700;text-decoration:none}
 :focus-visible{outline:3px solid #ad4c00;outline-offset:4px}
 footer{margin-top:2rem}
+
+article.closed{opacity:.6}

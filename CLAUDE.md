@@ -20,6 +20,12 @@
 - 공식 예약처 확인은 하루 3번(오전 9시·오후 1시·오후 5시 무렵). 바뀐 것이 있을 때만 고쳐 올리고, 상단의 "공식 안내 확인" 날짜는 실제로 확인한 날에만 바꾼다.
 - 이 사이트는 예약·결제를 받지 않는다. 광고·제휴 링크는 사장님 결정 전에는 넣지 않는다.
 
+## 서울 데이터 자동 갱신 (2026-12-19부터)
+- 점검할 때마다: ① Cursor 도구(project "uri-dongne-binjari")로 `python tools/collect_seoul.py` 실행(PC 셸은 인터넷이 막혀 있어 Cursor로 돌린다) → ② `python3 tools/build_pages.py` 실행(인터넷 불필요) → ③ 바뀐 게 있으면 Cursor git_save 후 git_push.
+- 만들어지는 페이지: docs\gangseo\, docs\yangcheon\, docs\kidscafe\, docs\free\ 와 index.html의 `<!-- 서울데이터 시작/끝 -->` 사이, sitemap.xml. 이 부분은 손으로 고치지 말고 스크립트로만 바꾼다.
+- index.html의 수작업 카드(부천·겸재정선 등)는 지금처럼 공식 페이지를 직접 확인해서 고친다.
+- 인증키는 config\seoul_api_key.txt(사장님이 '서울 인증키 넣기.vbs'로 넣음). 열거나 출력하지 않는다.
+
 ## 새 체험을 찾는 곳
 - 강서구 문화시설: https://culture.gangseo.seoul.kr
 - 부천시 공공서비스 예약: https://reserv.bucheon.go.kr/site/main/see/list
