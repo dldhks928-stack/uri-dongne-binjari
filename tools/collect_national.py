@@ -45,7 +45,18 @@ SIDO_SHORT = {
 }
 ADULT_WORDS = ("맥주", "와인", "막걸리", "전통주", "주류", "칵테일", "위스키", "사케", "포차", "성인")
 KID_WORDS = ("어린이", "키즈", "아이", "가족", "유아", "아동", "동화", "인형극", "놀이", "캐릭터", "산타", "눈썰매", "키움")
-CULTURE_KEYWORDS = ("어린이", "가족", "키즈", "아동", "유아", "인형극", "동화")
+CULTURE_KEYWORDS = ("어린이", "키즈", "아동", "유아", "인형극", "동화", "가족뮤지컬", "가족극", "가족음악회", "가족 대상")
+PLACES_OUT = ROOT / "data" / "places.json"
+PLACES_MAX_AGE_HOURS = 20
+# 검색어 -> 분류. 관광지(12)·문화시설(14)·레포츠(28)만 받는다(쇼핑·숙박·음식 제외).
+PLACE_KEYWORDS = (
+    ("어린이", "play"), ("키즈", "play"), ("놀이공원", "play"), ("테마파크", "play"), ("썰매", "play"), ("워터파크", "play"),
+    ("과학관", "museum"), ("박물관", "museum"), ("미술관", "museum"), ("천문대", "museum"), ("전시관", "museum"),
+    ("동물원", "nature"), ("아쿠아리움", "nature"), ("수족관", "nature"), ("목장", "nature"), ("식물원", "nature"),
+    ("수목원", "nature"), ("생태", "nature"), ("곤충", "nature"), ("공룡", "nature"), ("체험", "make"),
+)
+PLACE_TYPES = {"12": "관광지", "14": "문화시설", "28": "레포츠"}
+PLACE_SKIP_WORDS = ADULT_WORDS + ("모텔", "호텔", "펜션", "글램핑", "캠핑", "리조트", "아울렛", "백화점", "면세점", "골프", "카지노", "경마", "담배")
 
 
 def read_key() -> str:
@@ -140,6 +151,65 @@ def collect_festivals(log: List[str]) -> List[Dict[str, Any]]:
     return result
 
 
+def collect_places(log: List[str]) -> None:
+    """상시 갈 곳(박물관·과학관·동물원·체험장 등). 자주 바뀌지 않으므로 하루 한 번만 다시 받는다."""
+    if PLACES_OUT.exists():
+        try:
+            prev = json.loads(PLACES_OUT.read_text(encoding="utf-8"))
+            age = NOW - dt.datetime.fromisoformat(prev["fetched_at"])
+            if age < dt.timedelta(hours=PLACES_MAX_AGE_HOURS) and prev.get("items"):
+                log.append(f"갈 곳 자료는 {int(age.total_seconds() // 3600)}시간 전 것이라 그대로 둠")
+                return
+        except Exception:  # noqa: BLE001
+            pass
+    found: Dict[str, Dict[str, Any]] = {}
+    failed = 0
+    for keyword, category in PLACE_KEYWORDS:
+        page = 1
+        while page <= 12:
+            status, body = fetch(TOUR, "searchKeyword2", {
+                "MobileOS": "ETC", "MobileApp": "uribinjari", "_type": "json", "arrange": "A",
+                "numOfRows": "100", "pageNo": str(page), "keyword": keyword,
+            })
+            try:
+                payload = json.loads(body)["response"]["body"]
+            except Exception:  # noqa: BLE001
+                failed += 1
+                log.append(f"갈 곳 '{keyword}' {page}쪽 실패: {status} {body[:160]}")
+                break
+            items = payload.get("items") or {}
+            batch = items.get("item", []) if isinstance(items, dict) else []
+            for row in batch:
+                kind = PLACE_TYPES.get(str(row.get("contenttypeid") or ""))
+                title = str(row.get("title") or "").strip()
+                if not kind or not title or has_any(title, PLACE_SKIP_WORDS):
+                    continue
+                sido, sigungu = split_addr(str(row.get("addr1") or ""))
+                if not sido:
+                    continue
+                content_id = str(row.get("contentid"))
+                image = str(row.get("firstimage") or "").strip()
+                if content_id in found:
+                    continue
+                found[content_id] = {
+                    "id": f"place-{content_id}", "title": title, "cat": category, "type": kind,
+                    "addr": str(row.get("addr1") or "").strip(), "sido": sido, "sigungu": sigungu,
+                    "tel": str(row.get("tel") or "").strip()[:40],
+                    "img": image if image.startswith("https://") else "",
+                }
+            if len(batch) < 100:
+                break
+            page += 1
+    if len(found) < 100 or failed > 5:
+        log.append(f"갈 곳 자료가 {len(found)}건뿐이거나 실패가 많아 기존 파일을 그대로 둠")
+        return
+    rows = sorted(found.values(), key=lambda row: (row["sido"], row["sigungu"], row["title"]))
+    PLACES_OUT.write_text(json.dumps({
+        "fetched_at": NOW.isoformat(timespec="seconds"), "source": "한국관광공사 국문 관광정보 서비스", "items": rows,
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    log.append(f"갈 곳 {len(rows)}건 저장")
+
+
 def xml_items(body: str) -> List[Dict[str, str]]:
     try:
         root = ET.fromstring(body)
@@ -169,7 +239,7 @@ def collect_culture(log: List[str]) -> List[Dict[str, Any]]:
                 sido = SIDO_SHORT.get(row.get("area", ""), "")
                 if not seq or not title or not s or not e or not sido or e < TODAY.isoformat():
                     continue
-                if has_any(title, ADULT_WORDS):
+                if has_any(title, ADULT_WORDS) or has_any(title, ("코미디", "로맨스", "스릴러", "공포", "19")):
                     continue
                 thumb = row.get("thumbnail", "")
                 if thumb.startswith("http://www.culture.go.kr/"):
@@ -237,6 +307,7 @@ def main() -> int:
             old = {row["id"]: row for row in json.loads(OUT.read_text(encoding="utf-8")).get("items", [])}
         except Exception:  # noqa: BLE001
             old = {}
+    collect_places(log)
     festivals = collect_festivals(log)
     culture = collect_culture(log)
     if not festivals and not culture:
@@ -261,7 +332,7 @@ def main() -> int:
     print(json.dumps({
         "saved": True, "festivals": len(festivals), "culture": len(culture), "detail_calls": calls,
         "with_url": sum(1 for row in items if row.get("url")), "detail_pending": sum(1 for row in items if not row.get("detail_done")),
-        "by_sido": by_sido, "log": log[:10],
+        "by_sido": by_sido, "log": log[:14],
     }, ensure_ascii=False))
     return 0
 
