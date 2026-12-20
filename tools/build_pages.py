@@ -38,6 +38,28 @@ MARKER_START = "<!-- 서울데이터 시작 -->"
 MARKER_END = "<!-- 서울데이터 끝 -->"
 NAV_START = "<!-- 지역메뉴 시작 -->"
 NAV_END = "<!-- 지역메뉴 끝 -->"
+FACTS_START = "<!-- 현황 시작 -->"
+FACTS_END = "<!-- 현황 끝 -->"
+GA_START = "<!-- 측정 시작 -->"
+GA_END = "<!-- 측정 끝 -->"
+
+
+def analytics_snippet(root: Path) -> str:
+    """data/site_config.json 의 ga_id(G-로 시작하는 구글 애널리틱스 측정 ID)가 있으면 측정 코드를 넣는다."""
+    try:
+        ga_id = str(json.loads((root / "data" / "site_config.json").read_text(encoding="utf-8")).get("ga_id") or "")
+    except Exception:  # noqa: BLE001
+        ga_id = ""
+    if not re.fullmatch(r"G-[A-Z0-9]{6,14}", ga_id):
+        return ""
+    return (
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga_id}"></script>\n'
+        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        f"gtag('js',new Date());gtag('config','{ga_id}');</script>"
+    )
+
+
+ANALYTICS = ""
 
 STATUS_LABEL = {"접수중": "접수중", "안내중": "접수 예정", "예약마감": "마감"}
 STATUS_ORDER = {"접수중": 0, "접수 예정": 1, "안내중": 2, "마감": 3}
@@ -367,6 +389,7 @@ def build_page_html(title: str, description: str, canonical_path: str, area_labe
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{BASE_URL}/{canonical_path}/">
 <link rel="stylesheet" href="../style.css">
+{ANALYTICS}
 <script src="../region.js" defer></script>
 </head>
 <body{region_attr}>
@@ -534,6 +557,8 @@ def build_sitemap(sitemap_path: Path, lastmod_date: str, page_paths: List[str]) 
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     docs = root / "docs"
+    global ANALYTICS
+    ANALYTICS = analytics_snippet(root)
     payload = json.loads((root / "data" / "seoul_programs.json").read_text(encoding="utf-8"))
     fetched_at = str(payload.get("fetched_at", ""))
     fetched_line, lastmod_date = format_fetched_line(fetched_at)
@@ -641,6 +666,15 @@ def main() -> int:
     # 첫 화면
     index_path = docs / "index.html"
     text = index_path.read_text(encoding="utf-8")
+    now = dt.datetime.now(KST)
+    open_now = sum(1 for item in items if not is_kidscafe(item) and status_of(item) == "접수중")
+    facts = (
+        f'<ul class="facts"><li>전국 <b>{sum(sido_counts.values()):,}</b>곳</li>'
+        f'<li>서울 접수중 <b>{open_now}</b>개</li>'
+        f'<li>{now.month}월 {now.day}일 {now.hour:02d}:{now.minute:02d} 업데이트</li></ul>'
+    )
+    text = replace_between(text, FACTS_START, FACTS_END, FACTS_START + "\n" + facts + "\n" + FACTS_END)
+    text = replace_between(text, GA_START, GA_END, GA_START + "\n" + ANALYTICS + "\n" + GA_END)
     text = replace_between(text, NAV_START, NAV_END, NAV_START + "\n" + build_nav("", sido_counts) + "\n" + NAV_END)
     text = replace_between(text, MARKER_START, MARKER_END, build_home_block(items, events, sido_counts, kidscafe_count, free_count, fetched_line))
     index_path.write_text(text, encoding="utf-8")
