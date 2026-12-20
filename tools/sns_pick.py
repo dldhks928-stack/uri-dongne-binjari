@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """오늘 SNS에 올릴 내용을 사이트 자료에서 골라 data/sns_today.json 으로 쓴다.
 
-사용: python3 tools/sns_pick.py morning|evening [--date YYYY-MM-DD] [--commit]
+사용: python3 tools/sns_pick.py morning|evening|reel [--date YYYY-MM-DD] [--commit]
 - morning: 요일별 카드(인스타그램 + 스레드)
 - evening: 스레드 짧은 글 한 편(오늘의 한 곳)
+- reel: 짧은 영상(인스타그램 릴스 + 유튜브 쇼츠). 아침 카드와 다른 요일 주제를 쓰고 data/sns_reel_today.json 에 쓴다.
 --commit 을 주면 올린 것으로 보고 data/sns_log.json 에 기록한다(게시가 끝난 뒤에만 쓴다).
 """
 from __future__ import annotations
@@ -86,6 +87,9 @@ def main() -> int:
     day = dt.datetime.now(bp.KST).date()
     if "--date" in sys.argv:
         day = dt.date.fromisoformat(sys.argv[sys.argv.index("--date") + 1])
+    global OUT
+    if slot == "reel":
+        OUT = ROOT / "data" / "sns_reel_today.json"
     log = load_log()
     if "--commit" in sys.argv:
         try:
@@ -109,6 +113,8 @@ def main() -> int:
     used = recent_ids(log, day)
     week = day.isocalendar()[1]
     weekday = day.weekday()
+    if slot == "reel":
+        weekday = (weekday + 3) % 7  # 아침 카드와 겹치지 않게 주제를 사흘 밀어 쓴다
 
     def fresh(rows: List[Dict[str, Any]], need: int = 4) -> List[Dict[str, Any]]:
         picked = [r for r in rows if r["id"] not in used][:need]
@@ -156,8 +162,8 @@ def main() -> int:
             kicker, title, rows = f"{week_label(day)} · 서울", "지금 신청되는<br>무료 체험", fresh(pool)
             foot, link = "서울시 예약 자료 기준<br>접수 상태는 사이트에서 확인하세요", SITE + "/free/"
         elif weekday == 3:
-            sat = day + dt.timedelta(days=2)
-            sun = day + dt.timedelta(days=3)
+            sat = day + dt.timedelta(days=(5 - day.weekday()) % 7)
+            sun = sat + dt.timedelta(days=1)
             pool = [r for r in events if r["start"] <= sun.isoformat() and r["end"] >= sat.isoformat()]
             kicker, title, rows = f"{sat.month}월 {sat.day}일~{sun.day}일 · 전국", "이번 주말<br>아이랑 갈 곳", fresh(event_rows(pool))
             foot = "일정은 바뀔 수 있어요<br>가기 전 주최 측 안내를 확인하세요"
@@ -192,6 +198,15 @@ def main() -> int:
             "instagram": {"text": caption},
             "threads": {"text": threads, "topicTag": "아이랑갈만한곳"},
         }
+        if slot == "reel":
+            plan["card"]["file"] = f"{day.strftime('%Y%m%d')}-reel.mp4"
+            plan["card"]["foot"] = ""
+            plan["threads"] = None
+            plan["youtube"] = {
+                "title": f"{plain} {len(rows)}곳 | 아이랑 갈 곳 ({day.month}월 {day.day}일 기준) #shorts"[:100],
+                "text": f"{plain} {len(rows)}곳 ({kicker})\n\n{bullets}\n\n접수 상태와 일정은 바뀔 수 있어요. 지금 정보는 {SITE} 에서 지역별로 확인하세요.\n\n{TAGS}",
+                "tags": ["아이랑갈만한곳", "주말나들이", "어린이체험", "육아정보", "아이와함께"],
+            }
     OUT.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(plan, ensure_ascii=False, indent=1))
     return 0

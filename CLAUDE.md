@@ -71,3 +71,4 @@
 - 2026-12-20 사장님 결정: 블로그(사이트 안 주간 가이드 글, 네이버 블로그 모두)는 일단 하지 않는다. 다시 말씀하시기 전에는 제안하거나 만들지 않는다.
 - 상단 그림은 docs\scene.svg(직접 그린 그림). 첫 화면 현황 표시는 index.html 의 `<!-- 현황 시작/끝 -->`, 측정 코드는 `<!-- 측정 시작/끝 -->` 사이에 build_pages.py 가 넣는다. 구글 애널리틱스 ID는 data\site_config.json 에 {"ga_id": "G-..."} 로 적는다(공개돼도 되는 값).
 - 유튜브 홍보 채널: '우리 동네 빈자리' @uribinjari (채널 ID UCOAN9-heQ605zrvzeqT2IpA, 예전 Midnight Screams). 사장님 방침: 유튜브는 '풀리지 않은 기록'만 본 채널로 운영하고, 이 채널은 사이트 홍보 쇼츠용. 다른 채널에는 올리지 않는다.
+- 2026-12-20 사장님 결정: 짧은 영상(인스타그램 릴스 + 유튜브 쇼츠 공개)도 매일 저녁 1개 자동 게시. 내용은 `python3 tools/sns_pick.py reel`(아침 카드와 겹치지 않게 요일 주제를 사흘 밀어 씀, 결과는 data\sns_reel_today.json), 영상은 `node tools/sns_reel.js <json> <scene.svg> <출력.mp4> <처음멘트.wav> <끝멘트.wav>`. 목소리는 sns_audio\intro_sohee.wav·outro_sohee.wav 고정 멘트(사장님 PC의 무료 도구 Voicebox 'Sohee 내레이션'으로 제작, 매번 재사용). 크레딧이 드는 음성·영상 생성은 쓰지 않는다. 유튜브 공개 범위 '공개', 합성 콘텐츠 '아니오'는 사장님이 정한 값. 멘트를 바꿀 때는 Cursor 도구로 Voicebox 로컬 API 를 써서 새로 만들고 사장님이 들어본 뒤 바꾼다.

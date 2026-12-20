@@ -1,4 +1,4 @@
-// 사용: node reel.js <sns_today.json> <scene.svg> <출력.mp4>
+// 사용: node sns_reel.js <sns_reel_today.json> <scene.svg> <출력.mp4> [처음멘트.wav 끝멘트.wav]
 const fs=require('fs');const {execFileSync}=require('child_process');const {chromium}=require('playwright');
 const plan=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const card=plan.card;
 const scene='data:image/svg+xml;base64,'+fs.readFileSync(process.argv[3]).toString('base64');
@@ -24,10 +24,12 @@ for(let i=0;i<slides.length;i++){const p=await b.newPage({viewport:{width:1080,h
 await b.close();
 const D=3.0,T=0.4,n=slides.length;const args=['-y'];
 for(let i=0;i<n;i++)args.push('-loop','1','-t',String(D),'-i',`${dir}/s${i}.png`);
-args.push('-f','lavfi','-t',String(n*D-(n-1)*T),'-i','anullsrc=channel_layout=stereo:sample_rate=44100');
+const total=n*D-(n-1)*T;const intro=process.argv[5],outro=process.argv[6];const voice=!!(intro&&outro&&fs.existsSync(intro)&&fs.existsSync(outro));
+if(voice)args.push('-i',intro,'-i',outro);else args.push('-f','lavfi','-t',String(total),'-i','anullsrc=channel_layout=stereo:sample_rate=44100');
 let f='';for(let i=0;i<n;i++)f+=`[${i}:v]scale=1080:1920,fps=30,format=yuv420p[v${i}];`;
 let prev='v0';for(let i=1;i<n;i++){const out=i===n-1?'vout':`x${i}`;f+=`[${prev}][v${i}]xfade=transition=slideleft:duration=${T}:offset=${(i*(D-T)).toFixed(2)}[${out}];`;prev=out;}
-args.push('-filter_complex',f.replace(/;$/,''),'-map','[vout]','-map',`${n}:a`,'-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-shortest','-movflags','+faststart',process.argv[4]);
+if(voice)f+=`[${n}:a]aresample=44100,volume=1.5,adelay=300:all=1[a1];[${n+1}:a]aresample=44100,volume=1.5,adelay=${Math.round((total-3.9)*1000)}:all=1[a2];[a1][a2]amix=inputs=2:normalize=0:duration=longest,apad=whole_dur=${total}[aout];`;
+args.push('-filter_complex',f.replace(/;$/,''),'-map','[vout]','-map',voice?'[aout]':`${n}:a`,'-ac','2','-t',String(total),'-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-shortest','-movflags','+faststart',process.argv[4]);
 execFileSync('ffmpeg',args,{stdio:'ignore'});
 fs.copyFileSync(`${dir}/s0.png`,process.argv[4].replace(/\.mp4$/,'-1.png'));fs.copyFileSync(`${dir}/s1.png`,process.argv[4].replace(/\.mp4$/,'-2.png'));
-console.log('saved',process.argv[4]);})();
+console.log('saved',process.argv[4],voice?'voice':'silent');})();
