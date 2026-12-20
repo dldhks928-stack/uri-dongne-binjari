@@ -50,13 +50,13 @@ def analytics_snippet(root: Path) -> str:
         ga_id = str(json.loads((root / "data" / "site_config.json").read_text(encoding="utf-8")).get("ga_id") or "")
     except Exception:  # noqa: BLE001
         ga_id = ""
-    if not re.fullmatch(r"G-[A-Z0-9]{6,14}", ga_id):
-        return ""
-    return (
-        f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga_id}"></script>\n'
-        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-        f"gtag('js',new Date());gtag('config','{ga_id}');</script>"
-    )
+    script = "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());"
+    if re.fullmatch(r"GTM-[A-Z0-9]{6,14}", ga_id):
+        # 구글이 안내한 'Google 태그 직접 설치' 코드 그대로(컨테이너 ID 방식)
+        return f'<script async src="https://www.googletagmanager.com/gtm.js?id={ga_id}"></script>\n' + script + "</script>"
+    if re.fullmatch(r"G-[A-Z0-9]{6,14}", ga_id):
+        return f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga_id}"></script>\n' + script + f"gtag('config','{ga_id}');</script>"
+    return ""
 
 
 ANALYTICS = ""
