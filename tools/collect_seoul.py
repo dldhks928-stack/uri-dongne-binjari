@@ -17,7 +17,33 @@ BASE_URL = "http://openapi.seoul.go.kr:8088/{key}/json/{service}/{start}/{end}/"
 SERVICES = ("ListPublicReservationEducation", "ListPublicReservationCulture")
 PAGE_SIZE = 1000
 SAMPLE_KEY = "sample"
-AREAS = ("강서구", "양천구")
+DISTRICTS = {
+    "강남구",
+    "강동구",
+    "강북구",
+    "강서구",
+    "관악구",
+    "광진구",
+    "구로구",
+    "금천구",
+    "노원구",
+    "도봉구",
+    "동대문구",
+    "동작구",
+    "마포구",
+    "서대문구",
+    "서초구",
+    "성동구",
+    "성북구",
+    "송파구",
+    "양천구",
+    "영등포구",
+    "용산구",
+    "은평구",
+    "종로구",
+    "중구",
+    "중랑구",
+}
 TARGET_KEYWORDS = ("어린이", "유아", "아동", "초등", "가족")
 SOURCE_TEXT = "서울시 공공서비스예약(서울 열린데이터광장, 공공누리 1유형)"
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -101,10 +127,6 @@ def fetch_service_rows(key: str, service: str, key_type: str) -> List[Dict[str, 
 
 
 def is_target_item(item: Dict[str, Any], today: dt.date) -> bool:
-    area = norm(item.get("AREANM", ""))
-    if area not in AREAS:
-        return False
-
     target = norm(item.get("USETGTINFO", "")) or ""
     if not any(keyword in target for keyword in TARGET_KEYWORDS):
         return False
@@ -120,12 +142,19 @@ def is_target_item(item: Dict[str, Any], today: dt.date) -> bool:
     return True
 
 
+def normalize_area(area: Any) -> str:
+    text = str(norm(area) or "")
+    if text in DISTRICTS:
+        return text
+    return "서울 전체"
+
+
 def map_item(item: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "svcid": norm(item.get("SVCID", "")),
         "name": norm(item.get("SVCNM", "")),
         "status": norm(item.get("SVCSTATNM", "")),
-        "area": norm(item.get("AREANM", "")),
+        "area": normalize_area(item.get("AREANM", "")),
         "place": norm(item.get("PLACENM", "")),
         "target": norm(item.get("USETGTINFO", "")),
         "pay": norm(item.get("PAYATNM", "")),

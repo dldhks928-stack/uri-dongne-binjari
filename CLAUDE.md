@@ -22,7 +22,7 @@
 
 ## 서울 데이터 자동 갱신 (2026-12-19부터)
 - 점검할 때마다: ① Cursor 도구(project "uri-dongne-binjari")로 `python tools/collect_seoul.py` 실행(PC 셸은 인터넷이 막혀 있어 Cursor로 돌린다) → ② `python3 tools/build_pages.py` 실행(인터넷 불필요) → ③ 바뀐 게 있으면 Cursor git_save 후 git_push.
-- 만들어지는 페이지: docs\gangseo\, docs\yangcheon\, docs\kidscafe\, docs\free\ 와 index.html의 `<!-- 서울데이터 시작/끝 -->` 사이, sitemap.xml. 이 부분은 손으로 고치지 말고 스크립트로만 바꾼다.
+- 만들어지는 페이지: docs\강남구~중랑구(자치구별 영문 폴더, 데이터 있는 구만 카드 표시), docs\seoul-all\, docs\kidscafe\, docs\free\ 와 index.html의 `<!-- 서울데이터 시작/끝 -->` 사이, sitemap.xml. 이 부분은 손으로 고치지 말고 스크립트로만 바꾼다.
 - index.html의 수작업 카드(부천·겸재정선 등)는 지금처럼 공식 페이지를 직접 확인해서 고친다.
 - 인증키는 config\seoul_api_key.txt(사장님이 '서울 인증키 넣기.vbs'로 넣음). 열거나 출력하지 않는다.
 

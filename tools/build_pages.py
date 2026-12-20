@@ -8,7 +8,7 @@ import html
 import json
 import re
 from pathlib import Path
-from typing import Any, Callable, Dict, List
+from typing import Any, Dict, List
 
 KST = dt.timezone(dt.timedelta(hours=9))
 BASE_URL = "https://dldhks928-stack.github.io/uri-dongne-binjari"
@@ -17,7 +17,7 @@ SOURCE_NOTE = (
     "실제 잔여석과 접수 가능 여부는 공식 예약처에서 확인하세요. "
     "이 사이트는 예약이나 결제를 받지 않습니다."
 )
-SOURCE_CREDIT = "출처 자료: 서울시 공공서비스예약(서울 열린데이터광장, 공공누리 제1유형)."
+SOURCE_CREDIT = "자료: 서울시 공공서비스예약(서울 열린데이터광장, 공공누리 제1유형)"
 MARKER_START = "<!-- 서울데이터 시작 -->"
 MARKER_END = "<!-- 서울데이터 끝 -->"
 
@@ -27,6 +27,37 @@ STATUS_LABEL = {
     "예약마감": "마감",
 }
 STATUS_ORDER = {"접수중": 0, "접수 예정": 1, "마감": 2}
+
+DISTRICT_SLUGS = {
+    "강남구": "gangnam",
+    "강동구": "gangdong",
+    "강북구": "gangbuk",
+    "강서구": "gangseo",
+    "관악구": "gwanak",
+    "광진구": "gwangjin",
+    "구로구": "guro",
+    "금천구": "geumcheon",
+    "노원구": "nowon",
+    "도봉구": "dobong",
+    "동대문구": "dongdaemun",
+    "동작구": "dongjak",
+    "마포구": "mapo",
+    "서대문구": "seodaemun",
+    "서초구": "seocho",
+    "성동구": "seongdong",
+    "성북구": "seongbuk",
+    "송파구": "songpa",
+    "양천구": "yangcheon",
+    "영등포구": "yeongdeungpo",
+    "용산구": "yongsan",
+    "은평구": "eunpyeong",
+    "종로구": "jongno",
+    "중구": "junggu",
+    "중랑구": "jungnang",
+    "서울 전체": "seoul-all",
+}
+
+DISTRICT_ORDER = sorted(DISTRICT_SLUGS.keys(), key=lambda name: (name == "서울 전체", name))
 
 
 def parse_dt(value: str) -> dt.datetime | None:
@@ -141,9 +172,12 @@ def build_page_html(
     title: str,
     description: str,
     canonical_path: str,
+    area_label: str,
     intro_line: str,
     fetched_line: str,
     body_content: str,
+    extra_links: str = "",
+    stylesheet_path: str = "../style.css",
 ) -> str:
     return f"""<!doctype html>
 <html lang="ko">
@@ -153,13 +187,13 @@ def build_page_html(
 <title>{escape_text(title)}</title>
 <meta name="description" content="{escape_text(description)}">
 <link rel="canonical" href="{BASE_URL}/{canonical_path}/">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="{stylesheet_path}">
 </head>
 <body>
 <header><a class="brand" href="../">우리 동네 빈자리</a></header>
 <main>
 <section class="hero" aria-labelledby="title">
-<p class="area">서울 강서 · 양천</p>
+<p class="area">{escape_text(area_label)}</p>
 <h1 id="title">{escape_text(title.split(" | ")[0])}</h1>
 <p>{escape_text(intro_line)}</p>
 <p class="stamp">서울시 예약 데이터 기준: {escape_text(fetched_line)}</p>
@@ -167,10 +201,11 @@ def build_page_html(
 <section aria-labelledby="list-title">
 <h2 id="list-title">예약 목록</h2>
 {body_content}
+{extra_links}
 <p class="note">{escape_text(SOURCE_NOTE)} {escape_text(SOURCE_CREDIT)}</p>
 </section>
 </main>
-<footer>우리 동네 빈자리 · 강서·양천</footer>
+<footer>우리 동네 빈자리 · 서울</footer>
 </body>
 </html>
 """
@@ -181,33 +216,49 @@ def write_text(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def update_style_css(style_path: Path) -> None:
-    text = style_path.read_text(encoding="utf-8")
-    if "article.closed{" in text:
-        return
-    suffix = "\narticle.closed{opacity:.6}\n"
-    if not text.endswith("\n"):
-        text += "\n"
-    style_path.write_text(text + suffix, encoding="utf-8")
+def build_empty_page_html(
+    title: str,
+    description: str,
+    canonical_path: str,
+    area_label: str,
+    intro_line: str,
+    fetched_line: str,
+) -> str:
+    return build_page_html(
+        title=title,
+        description=description,
+        canonical_path=canonical_path,
+        area_label=area_label,
+        intro_line=intro_line,
+        fetched_line=fetched_line,
+        body_content="<p>지금 표시할 일정이 없습니다</p>",
+    )
 
 
-def build_index_links(counts: Dict[str, Dict[str, int]]) -> str:
+def build_index_links(district_counts: Dict[str, Dict[str, int]], kidscafe_count: Dict[str, int], free_count: Dict[str, int]) -> str:
+    links: List[str] = []
+    for area in DISTRICT_ORDER:
+        counts = district_counts.get(area)
+        if not counts:
+            continue
+        slug = DISTRICT_SLUGS[area]
+        links.append(f"<a href=\"{slug}/\">{area} {counts['total']}개(접수중 {counts['open']})</a>")
+    district_line = " · ".join(links) if links else "지금 표시할 일정이 없습니다"
     return (
         f"{MARKER_START}\n"
-        "<h2>강서·양천 공공 체험 더 보기</h2>\n"
+        "<h2>서울 구별 아이 체험</h2>\n"
+        f"<p>{district_line}</p>\n"
         "<p>"
-        f"<a href=\"gangseo/\">강서구 {counts['gangseo']['total']}개 (접수중 {counts['gangseo']['open']}개)</a> · "
-        f"<a href=\"yangcheon/\">양천구 {counts['yangcheon']['total']}개 (접수중 {counts['yangcheon']['open']}개)</a> · "
-        f"<a href=\"kidscafe/\">서울형 키즈카페 {counts['kidscafe']['total']}곳 (접수중 {counts['kidscafe']['open']}곳)</a> · "
-        f"<a href=\"free/\">무료 체험 {counts['free']['total']}개 (접수중 {counts['free']['open']}개)</a>"
+        f"<a href=\"kidscafe/\">서울형 키즈카페 {kidscafe_count['total']}곳(접수중 {kidscafe_count['open']})</a> · "
+        f"<a href=\"free/\">무료 체험 {free_count['total']}개(접수중 {free_count['open']})</a>"
         "</p>\n"
         f"{MARKER_END}"
     )
 
 
-def update_index_html(index_path: Path, counts: Dict[str, Dict[str, int]]) -> None:
+def update_index_html(index_path: Path, district_counts: Dict[str, Dict[str, int]], kidscafe_count: Dict[str, int], free_count: Dict[str, int]) -> None:
     original = index_path.read_text(encoding="utf-8")
-    block = build_index_links(counts)
+    block = build_index_links(district_counts, kidscafe_count, free_count)
 
     pattern = re.compile(r"<!-- 서울데이터 시작 -->.*?<!-- 서울데이터 끝 -->", re.DOTALL)
     if pattern.search(original):
@@ -222,14 +273,8 @@ def update_index_html(index_path: Path, counts: Dict[str, Dict[str, int]]) -> No
     index_path.write_text(updated, encoding="utf-8")
 
 
-def build_sitemap(sitemap_path: Path, lastmod_date: str) -> None:
-    urls = [
-        f"{BASE_URL}/",
-        f"{BASE_URL}/gangseo/",
-        f"{BASE_URL}/yangcheon/",
-        f"{BASE_URL}/kidscafe/",
-        f"{BASE_URL}/free/",
-    ]
+def build_sitemap(sitemap_path: Path, lastmod_date: str, page_paths: List[str]) -> None:
+    urls = [f"{BASE_URL}/"] + [f"{BASE_URL}/{path}/" for path in page_paths]
     body = "\n".join(f"<url><loc>{url}</loc><lastmod>{lastmod_date}</lastmod></url>" for url in urls)
     content = (
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
@@ -254,86 +299,115 @@ def main() -> int:
     fetched_line, lastmod_date = format_fetched_line(fetched_at)
     items = list(payload.get("items", []))
 
-    gangseo = [item for item in items if item.get("area") == "강서구" and not is_kidscafe(item)]
-    yangcheon = [item for item in items if item.get("area") == "양천구" and not is_kidscafe(item)]
-    kidscafe = [item for item in items if item.get("area") in ("강서구", "양천구") and is_kidscafe(item)]
-    free_items = [
-        item
-        for item in items
-        if item.get("area") in ("강서구", "양천구") and not is_kidscafe(item) and item.get("pay") == "무료"
-    ]
+    by_area: Dict[str, List[Dict[str, Any]]] = {name: [] for name in DISTRICT_SLUGS}
+    for item in items:
+        area = str(item.get("area", ""))
+        if area in by_area:
+            by_area[area].append(item)
 
-    gangseo_html = build_page_html(
-        "강서구 아이랑 체험 예약 현황 | 우리 동네 빈자리",
-        "강서구 어린이 체험 예약 상태를 서울시 공공서비스예약 데이터 기준으로 정리했습니다. 실제 접수 가능 여부는 공식 예약처에서 확인하세요.",
-        "gangseo",
-        "강서구 체험 예약 상태를 한눈에 확인하세요.",
-        fetched_line,
-        build_cards_block(gangseo),
-    )
-    write_text(docs / "gangseo" / "index.html", gangseo_html)
+    district_counts: Dict[str, Dict[str, int]] = {}
+    generated_paths: List[str] = []
+    created_districts: List[str] = []
 
-    yangcheon_html = build_page_html(
-        "양천구 아이랑 체험 예약 현황 | 우리 동네 빈자리",
-        "양천구 어린이 체험 예약 상태를 서울시 공공서비스예약 데이터 기준으로 정리했습니다. 실제 접수 가능 여부는 공식 예약처에서 확인하세요.",
-        "yangcheon",
-        "양천구 체험 예약 상태를 한눈에 확인하세요.",
-        fetched_line,
-        build_cards_block(yangcheon),
-    )
-    write_text(docs / "yangcheon" / "index.html", yangcheon_html)
+    for area, slug in DISTRICT_SLUGS.items():
+        district_items = [item for item in by_area[area] if not is_kidscafe(item)]
+        target_file = docs / slug / "index.html"
+        if district_items:
+            kidscafe_count = sum(1 for item in by_area[area] if is_kidscafe(item))
+            extra_links = ""
+            if kidscafe_count > 0:
+                extra_links = f"<p><a href=\"../kidscafe/#{slug}\">서울형 키즈카페 {kidscafe_count}곳 보기</a></p>"
+            html_text = build_page_html(
+                f"{area} 아이랑 체험 예약 현황 | 우리 동네 빈자리",
+                f"{area} 어린이 체험 예약 상태를 서울시 공공서비스예약 데이터 기준으로 정리했습니다. 실제 접수 가능 여부는 공식 예약처에서 확인하세요.",
+                slug,
+                f"서울 {area}" if area != "서울 전체" else "서울 전체",
+                f"{area} 체험 예약 상태를 한눈에 확인하세요.",
+                fetched_line,
+                build_cards_block(district_items),
+                extra_links=extra_links,
+            )
+            write_text(target_file, html_text)
+            district_counts[area] = {"total": len(district_items), "open": count_open(district_items)}
+            created_districts.append(area)
+            generated_paths.append(slug)
+            continue
+
+        if target_file.exists():
+            empty_html = build_empty_page_html(
+                f"{area} 아이랑 체험 예약 현황 | 우리 동네 빈자리",
+                f"{area} 어린이 체험 예약 상태를 서울시 공공서비스예약 데이터 기준으로 정리했습니다.",
+                slug,
+                f"서울 {area}" if area != "서울 전체" else "서울 전체",
+                f"{area} 체험 예약 상태를 한눈에 확인하세요.",
+                fetched_line,
+            )
+            write_text(target_file, empty_html)
+            generated_paths.append(slug)
 
     kidscafe_groups = {
-        "강서구": [item for item in kidscafe if item.get("area") == "강서구"],
-        "양천구": [item for item in kidscafe if item.get("area") == "양천구"],
+        area: sort_items([item for item in by_area[area] if is_kidscafe(item)])
+        for area in DISTRICT_ORDER
+        if [item for item in by_area[area] if is_kidscafe(item)]
     }
-    if kidscafe:
-        kidscafe_body = (
-            "<h3>강서구</h3>\n"
-            + build_cards_block(kidscafe_groups["강서구"])
-            + "\n<h3>양천구</h3>\n"
-            + build_cards_block(kidscafe_groups["양천구"])
-        )
+    if kidscafe_groups:
+        parts = []
+        for area, group_items in kidscafe_groups.items():
+            slug = DISTRICT_SLUGS[area]
+            parts.append(f"<h3 id=\"{slug}\">{area}</h3>\n{build_cards_block(group_items)}")
+        kidscafe_body = "\n".join(parts)
     else:
         kidscafe_body = "<p>지금 표시할 일정이 없습니다</p>"
 
+    kidscafe_flat = [item for area_items in kidscafe_groups.values() for item in area_items]
     kidscafe_html = build_page_html(
-        "서울형 키즈카페 강서·양천 예약 | 우리 동네 빈자리",
-        "강서구·양천구 서울형 키즈카페 예약 상태를 서울시 공공서비스예약 데이터 기준으로 모았습니다.",
+        "서울형 키즈카페 구별 예약 | 우리 동네 빈자리",
+        "서울형 키즈카페 예약 상태를 서울시 공공서비스예약 데이터 기준으로 구별 정리했습니다.",
         "kidscafe",
-        "강서·양천 서울형 키즈카페 예약 링크를 지역별로 모았습니다.",
+        "서울 전체",
+        "서울형 키즈카페 예약 링크를 구별로 모았습니다.",
         fetched_line,
         kidscafe_body,
     )
     write_text(docs / "kidscafe" / "index.html", kidscafe_html)
+    generated_paths.append("kidscafe")
 
+    free_groups = {
+        area: sort_items([item for item in by_area[area] if not is_kidscafe(item) and item.get("pay") == "무료"])
+        for area in DISTRICT_ORDER
+        if [item for item in by_area[area] if not is_kidscafe(item) and item.get("pay") == "무료"]
+    }
+    if free_groups:
+        free_parts = []
+        for area, group_items in free_groups.items():
+            free_parts.append(f"<h3 id=\"{DISTRICT_SLUGS[area]}\">{area}</h3>\n{build_cards_block(group_items)}")
+        free_body = "\n".join(free_parts)
+    else:
+        free_body = "<p>지금 표시할 일정이 없습니다</p>"
+    free_flat = [item for area_items in free_groups.values() for item in area_items]
     free_html = build_page_html(
-        "강서·양천 무료 어린이 체험 | 우리 동네 빈자리",
-        "강서구·양천구 무료 어린이 체험 예약 상태를 서울시 공공서비스예약 데이터 기준으로 정리했습니다.",
+        "서울 무료 어린이 체험 구별 모음 | 우리 동네 빈자리",
+        "서울 무료 어린이 체험 예약 상태를 서울시 공공서비스예약 데이터 기준으로 구별 정리했습니다.",
         "free",
-        "무료로 참여 가능한 강서·양천 어린이 체험만 모았습니다.",
+        "서울 전체",
+        "무료로 참여 가능한 서울 어린이 체험을 구별로 모았습니다.",
         fetched_line,
-        build_cards_block(free_items),
+        free_body,
     )
     write_text(docs / "free" / "index.html", free_html)
+    generated_paths.append("free")
 
-    counts = {
-        "gangseo": {"total": len(gangseo), "open": count_open(gangseo)},
-        "yangcheon": {"total": len(yangcheon), "open": count_open(yangcheon)},
-        "kidscafe": {"total": len(kidscafe), "open": count_open(kidscafe)},
-        "free": {"total": len(free_items), "open": count_open(free_items)},
-    }
-    update_index_html(docs / "index.html", counts)
-    update_style_css(docs / "style.css")
-    build_sitemap(docs / "sitemap.xml", lastmod_date)
+    kidscafe_count = {"total": len(kidscafe_flat), "open": count_open(kidscafe_flat)}
+    free_count = {"total": len(free_flat), "open": count_open(free_flat)}
+    update_index_html(docs / "index.html", district_counts, kidscafe_count, free_count)
+    build_sitemap(docs / "sitemap.xml", lastmod_date, generated_paths)
 
     print(
         json.dumps(
             {
-                "gangseo": counts["gangseo"]["total"],
-                "yangcheon": counts["yangcheon"]["total"],
-                "kidscafe": counts["kidscafe"]["total"],
-                "free": counts["free"]["total"],
+                "districts": {area: district_counts[area]["total"] for area in created_districts},
+                "kidscafe": kidscafe_count,
+                "free": free_count,
             },
             ensure_ascii=False,
         )
