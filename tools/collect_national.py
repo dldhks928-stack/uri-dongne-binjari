@@ -91,9 +91,20 @@ def ymd(value: str) -> str:
     return f"{value[:4]}-{value[4:6]}-{value[6:8]}" if re.fullmatch(r"\d{8}", value) else ""
 
 
-def split_addr(addr: str) -> Tuple[str, str]:
+REGION_CODES = {
+    "11": "서울", "26": "부산", "27": "대구", "28": "인천", "29": "광주", "30": "대전", "31": "울산", "36": "세종",
+    "41": "경기", "43": "충북", "44": "충남", "46": "전남", "47": "경북", "48": "경남", "50": "제주", "51": "강원", "52": "전북",
+}
+UNMAPPED: Dict[str, int] = {}
+
+
+def split_addr(addr: str, region_code: str = "") -> Tuple[str, str]:
     parts = (addr or "").split()
     sido = SIDO_SHORT.get(parts[0], "") if parts else ""
+    if not sido:
+        if parts:
+            UNMAPPED[parts[0]] = UNMAPPED.get(parts[0], 0) + 1
+        sido = REGION_CODES.get(str(region_code or "")[:2], "")
     sigungu = parts[1] if sido and len(parts) > 1 and sido != "세종" else ""
     return sido, sigungu
 
@@ -138,7 +149,7 @@ def collect_festivals(log: List[str]) -> List[Dict[str, Any]]:
         if has_any(title, ADULT_WORDS):
             continue
         addr = " ".join(part for part in (str(row.get("addr1") or "").strip(), str(row.get("addr2") or "").strip()) if part)
-        sido, sigungu = split_addr(str(row.get("addr1") or ""))
+        sido, sigungu = split_addr(str(row.get("addr1") or ""), str(row.get("lDongRegnCd") or ""))
         if not sido:
             continue
         image = str(row.get("firstimage") or "").strip()
@@ -157,7 +168,7 @@ def collect_places(log: List[str]) -> None:
         try:
             prev = json.loads(PLACES_OUT.read_text(encoding="utf-8"))
             age = NOW - dt.datetime.fromisoformat(prev["fetched_at"])
-            if age < dt.timedelta(hours=PLACES_MAX_AGE_HOURS) and prev.get("items"):
+            if "--force-places" not in sys.argv and age < dt.timedelta(hours=PLACES_MAX_AGE_HOURS) and prev.get("items"):
                 log.append(f"갈 곳 자료는 {int(age.total_seconds() // 3600)}시간 전 것이라 그대로 둠")
                 return
         except Exception:  # noqa: BLE001
@@ -184,7 +195,7 @@ def collect_places(log: List[str]) -> None:
                 title = str(row.get("title") or "").strip()
                 if not kind or not title or has_any(title, PLACE_SKIP_WORDS):
                     continue
-                sido, sigungu = split_addr(str(row.get("addr1") or ""))
+                sido, sigungu = split_addr(str(row.get("addr1") or ""), str(row.get("lDongRegnCd") or ""))
                 if not sido:
                     continue
                 content_id = str(row.get("contentid"))
@@ -332,7 +343,7 @@ def main() -> int:
     print(json.dumps({
         "saved": True, "festivals": len(festivals), "culture": len(culture), "detail_calls": calls,
         "with_url": sum(1 for row in items if row.get("url")), "detail_pending": sum(1 for row in items if not row.get("detail_done")),
-        "by_sido": by_sido, "log": log[:14],
+        "by_sido": by_sido, "unmapped_addr": dict(sorted(UNMAPPED.items(), key=lambda kv: -kv[1])[:8]), "log": log[:14],
     }, ensure_ascii=False))
     return 0
 

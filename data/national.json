@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T11:54:20+09:00",
+ "fetched_at": "2026-12-20T11:56:53+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
   {
@@ -427,44 +427,6 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/92/4185492_image2_1.jpg",
    "url": "",
    "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "culture-406634",
-   "src": "culture",
-   "kind": "공연",
-   "genre": "연극",
-   "title": "[대학로] 조립식가족",
-   "start": "2026-12-02",
-   "end": "2026-12-20",
-   "place": "민송아트홀 (구. 브로드웨이아트홀) 2관",
-   "addr": "서울특별시 종로구 대학로 144 중원빌딩 6층 민송아트홀",
-   "sido": "서울",
-   "sigungu": "종로구",
-   "tel": "070-7620-3163",
-   "img": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/a1956ff4b62641679ee7df2d56b22ac4.gif",
-   "url": "https://nol.yanolja.com/ticket/products/26015614",
-   "kid": true,
-   "price": "전석 50,000원",
-   "detail_done": true
-  },
-  {
-   "id": "culture-407197",
-   "src": "culture",
-   "kind": "공연",
-   "genre": "연극",
-   "title": "휴먼 가족 코미디극, 공부의 신",
-   "start": "2026-12-04",
-   "end": "2026-12-20",
-   "place": "업스테이지(UP Stage)",
-   "addr": "서울특별시 종로구 동숭길 41 업스테이지",
-   "sido": "서울",
-   "sigungu": "종로구",
-   "tel": "070-4792-8342",
-   "img": "https://www.culture.go.kr/upload/rdf/26/11/rdf_202611072128019954.gif",
-   "url": "https://nol.yanolja.com/ticket/products/26010689",
-   "kid": true,
-   "price": "전석 60,000원",
    "detail_done": true
   },
   {
@@ -901,7 +863,6 @@
    "img": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1bb4aec35fe740429a39ff9b7455cf3b.jpg",
    "url": "https://science.seoul.go.kr/sciEdu/experience/read?menuId=70&amp;progMstId=2502",
    "kid": true,
-   "price": "",
    "detail_done": true
   },
   {
