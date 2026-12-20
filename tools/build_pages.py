@@ -397,7 +397,7 @@ def section(title: str, body: str, anchor: str = "", lead: str = "") -> str:
     return f"<section{ident}><h2>{esc(title)}</h2>{lead_html}{body}</section>"
 
 
-def national_sections(events: List[Dict[str, Any]], places: List[Dict[str, Any]], with_filter: bool) -> str:
+def national_sections(events: List[Dict[str, Any]], places: List[Dict[str, Any]], with_filter: bool, extra: str = "") -> str:
     parts: List[str] = []
     if with_filter:
         names = sorted({str(row.get("sigungu")) for row in events + places if row.get("sigungu")})
@@ -406,7 +406,7 @@ def national_sections(events: List[Dict[str, Any]], places: List[Dict[str, Any]]
             parts.append(
                 '<section class="filter-bar"><label for="sg">시·군·구 고르기</label>'
                 f'<select id="sg"><option value="">전체</option>{options}</select>'
-                '<p class="note" id="sg-count" role="status"></p></section>'
+                f'<p class="note" id="sg-count" role="status"></p>{extra}</section>'
             )
     if events:
         parts.append(section("축제·공연·전시", grid([build_event_card(row) for row in events]), "events"))
@@ -601,9 +601,8 @@ def main() -> int:
                 body += '<h3 class="sub">곧 마감되는 체험</h3><div class="minis">' + "\n".join(build_mini_card(item) for item in closing) + "</div>"
             body += '<p><a href="../free/">무료 체험 모음</a> · <a href="../kidscafe/">서울형 키즈카페</a></p>'
             sections += section("구별 예약 체험", body, "reserve", "구를 누르면 접수 상태까지 볼 수 있어요") + "\n"
-        if name == "경기":
-            sections += section("부천 직접 확인한 체험", '<p><a class="chip" href="../#direct">부천 체험 카드 보기</a></p>', "", "공식 안내를 하루 3번 직접 확인해요") + "\n"
-        sections += national_sections(sido_events, sido_places, with_filter=True)
+        extra = '<a class="chip" href="../#direct">부천 직접 확인한 체험 보기</a>' if name == "경기" else ""
+        sections += national_sections(sido_events, sido_places, with_filter=True, extra=extra)
         stamp = seoul_stamp if name == "서울" else "축제·공연은 하루 3번, 갈 곳은 하루 한 번 새로 받아요"
         html_text = build_page_html(
             f"{name} 아이랑 갈 곳 | 우리 동네 빈자리",

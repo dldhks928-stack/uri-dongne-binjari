@@ -7,9 +7,24 @@
 <meta name="description" content="서울형 키즈카페 예약 상태를 서울시 공공서비스예약 데이터 기준으로 구별 정리했습니다.">
 <link rel="canonical" href="https://uribinjari.kr/kidscafe/">
 <link rel="stylesheet" href="../style.css">
+<script src="../region.js" defer></script>
 </head>
 <body>
-<header><a class="brand" href="../">우리 동네 빈자리</a></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="i-nature" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 13c4 0 6-3 6-7-4 0-6 3-6 7z"/></symbol>
+<symbol id="i-park" viewBox="0 0 24 24"><path d="M12 3l6 9H6l6-9zM12 9l7 10H5l7-10zM12 19v2"/></symbol>
+<symbol id="i-make" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></symbol>
+<symbol id="i-kids" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 14c1 1.3 5 1.3 6 0M9 10h.01M15 10h.01"/></symbol>
+<symbol id="i-free" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-4-6-3-4 0M12 7c1.5-4 6-3 4 0"/></symbol>
+<symbol id="i-event" viewBox="0 0 24 24"><path d="M4 20l5-13 8 8-13 5zM14 6l1-3M18 10l3-1M17 5l2-2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+</defs></svg>
+<header><a class="brand" href="../">우리 동네 빈자리</a><a class="home-link" href="../#regions">지역 바꾸기</a></header>
+<div class="shell">
+<nav class="side" aria-label="지역 고르기"><p class="side-title">지역 고르기</p><div class="side-links"><a href="../seoul/" aria-current="page"><span>서울</span><b>555</b></a><a href="../gyeonggi/"><span>경기</span><b>341</b></a><a href="../incheon/"><span>인천</span><b>63</b></a><a href="../busan/"><span>부산</span><b>57</b></a><a href="../daegu/"><span>대구</span><b>46</b></a><a href="../daejeon/"><span>대전</span><b>30</b></a><a href="../ulsan/"><span>울산</span><b>37</b></a><a href="../sejong/"><span>세종</span><b>14</b></a><a href="../gangwon/"><span>강원</span><b>193</b></a><a href="../chungbuk/"><span>충북</span><b>82</b></a><a href="../chungnam/"><span>충남</span><b>104</b></a><a href="../jeonbuk/"><span>전북</span><b>111</b></a><a href="../jeonnam-gwangju/"><span>전남광주</span><b>208</b></a><a href="../gyeongbuk/"><span>경북</span><b>175</b></a><a href="../gyeongnam/"><span>경남</span><b>208</b></a><a href="../jeju/"><span>제주</span><b>82</b></a></div><p class="side-title">모아 보기</p><div class="side-links"><a href="../free/"><span>서울 무료 체험</span></a><a href="../kidscafe/"><span>서울형 키즈카페</span></a><a href="../#direct"><span>직접 확인한 강서·부천</span></a></div></nav>
 <main>
 <section class="hero" aria-labelledby="title">
 <p class="area">서울 전체</p>
@@ -17,9 +32,7 @@
 <p>서울형 키즈카페 예약 링크를 구별로 모았습니다.</p>
 <p class="stamp">서울시 예약 데이터 기준: 2026년 12월 20일 09:29</p>
 </section>
-<section aria-labelledby="list-title">
-<h2 id="list-title">예약 목록</h2>
-<h3 id="gangnam">강남구</h3>
+<section><h2>예약 목록</h2><h3 id="gangnam">강남구</h3>
 <div class="cards">
 <article><p class="status">접수중</p><h3>서울형 키즈카페 강남구 대치1동점</h3><dl><div><dt>장소</dt><dd>서울특별시 강남구 남부순환로391길 25 강남성은교회 2층 (대치동)</dd></div><div><dt>대상</dt><dd>유아</dd></div><div><dt>비용</dt><dd>유료</dd></div><div><dt>접수 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>이용 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>문의</dt><dd>02-553-0625</dd></div></dl><a class="official" href="https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=GN251201">공식 예약처에서 확인</a></article>
 <article><p class="status">접수중</p><h3>서울형 키즈카페 강남구 역삼1동점</h3><dl><div><dt>장소</dt><dd>서울특별시 강남구 언주로107길 4 2층 (역삼동) 2층 서울형 키즈카페</dd></div><div><dt>대상</dt><dd>유아</dd></div><div><dt>비용</dt><dd>유료</dd></div><div><dt>접수 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>이용 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>문의</dt><dd>02-508-1700</dd></div></dl><a class="official" href="https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=GN240902">공식 예약처에서 확인</a></article>
@@ -231,11 +244,10 @@
 <article><p class="status">접수중</p><h3>서울형 키즈카페 중랑구 면목5동점 (중랑실내놀이터 늘푸른공원점)</h3><dl><div><dt>장소</dt><dd>서울특별시 중랑구 동일로 591 2층 (면목동)</dd></div><div><dt>대상</dt><dd>유아</dd></div><div><dt>비용</dt><dd>무료</dd></div><div><dt>접수 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>이용 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>문의</dt><dd>02-432-1135</dd></div></dl><a class="official" href="https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=JR251102">공식 예약처에서 확인</a></article>
 <article><p class="status">접수중</p><h3>서울형 키즈카페 중랑구 묵동점 (중랑실내놀이터 묵동 장미마을점)</h3><dl><div><dt>장소</dt><dd>서울특별시 중랑구 중랑천로 258  (묵동)</dd></div><div><dt>대상</dt><dd>유아</dd></div><div><dt>비용</dt><dd>유료</dd></div><div><dt>접수 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>이용 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>문의</dt><dd>02-3296-5281</dd></div></dl><a class="official" href="https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=JR250504">공식 예약처에서 확인</a></article>
 <article><p class="status">접수중</p><h3>서울형 키즈카페 중랑구 중화2동점(중랑실내놀이터 중랑역점)</h3><dl><div><dt>장소</dt><dd>서울특별시 중랑구 중랑역로3길 28 2층 (중화동)</dd></div><div><dt>대상</dt><dd>유아</dd></div><div><dt>비용</dt><dd>무료</dd></div><div><dt>접수 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>이용 기간</dt><dd>12월 20일~12월 28일</dd></div><div><dt>문의</dt><dd>02-436-3681</dd></div></dl><a class="official" href="https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=JR260301">공식 예약처에서 확인</a></article>
-</div>
-
-<p class="note">상태는 서울시 공공서비스예약 데이터 기준이며 연계 시간 차이가 있을 수 있습니다. 실제 잔여석과 접수 가능 여부는 공식 예약처에서 확인하세요. 이 사이트는 예약이나 결제를 받지 않습니다. 자료: 서울시 공공서비스예약(서울 열린데이터광장, 공공누리 제1유형)</p>
-</section>
+</div></section>
+<p class="note foot-note">예약 상태는 서울시 공공서비스예약 데이터 기준이며 연계 시간 차이가 있을 수 있습니다. 실제 잔여석과 접수 가능 여부는 공식 예약처에서 확인하세요. 이 사이트는 예약이나 결제를 받지 않습니다. 자료: 서울시 공공서비스예약(서울 열린데이터광장, 공공누리 제1유형)</p>
 </main>
-<footer>우리 동네 빈자리 · 서울</footer>
+</div>
+<footer>우리 동네 빈자리 · 카드를 누르면 공식 안내나 지도로 이동합니다</footer>
 </body>
 </html>

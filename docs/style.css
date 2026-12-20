@@ -40,6 +40,7 @@ section>h3[id]{font-family:'Jua',sans-serif;font-weight:400;font-size:1.25rem;ma
 .side-links~.side-links{display:none}
 .side a{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.3rem .95rem;background:#fff;border-radius:999px;text-decoration:none;color:var(--ink)}
 .side a b{font-weight:400;font-size:.82rem;color:var(--sub)}
+.side a span{white-space:nowrap}
 .side a[aria-current]{background:var(--ink);color:#fff}
 .side a[aria-current] b{color:#DCE6F5}
 .home .side{display:none}
@@ -91,6 +92,7 @@ section>h3[id]{font-family:'Jua',sans-serif;font-weight:400;font-size:1.25rem;ma
 .more-btn:hover,.clear:hover{background:var(--ink);color:#fff}
 .filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
 .filter-bar .note{margin:0}
+.filter-bar .chip{margin-left:auto}
 form{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-bottom:.5rem}
 label{font-weight:700}
 select{font:inherit;padding:.5rem .7rem;background:#fff;color:inherit;border:1.5px solid var(--ink);border-radius:.8rem;min-height:44px}
@@ -109,6 +111,7 @@ dd{margin:0}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 footer{padding:1rem 1.25rem 9rem;text-align:center;color:var(--sub);font-size:.9rem}
 @media (max-width:35.99rem){
+ body::before{background-size:0 0,0 0,100% 9rem}
  .grid .pic{flex-direction:row}
  .grid .ph{width:6.5rem;aspect-ratio:auto;min-height:6.5rem;align-self:stretch}
  .grid .pic-body{padding:.75rem .85rem}
@@ -116,7 +119,7 @@ footer{padding:1rem 1.25rem 9rem;text-align:center;color:var(--sub);font-size:.9
 @media (min-width:64rem){
  header{padding:1.25rem 1.5rem}
  .home-link{display:none}
- .shell{display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:1.5rem;padding:0 1.5rem;align-items:start}
+ .shell{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.5rem;padding:0 1.5rem;align-items:start}
  .side,.home .side{display:block;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:#fff;border-radius:1.75rem;padding:1.25rem 1rem;box-shadow:var(--shadow)}
  .side-title{display:block;margin:0 .5rem .5rem;font-family:'Jua',sans-serif;font-size:1.05rem}
  .side-links,.side-links~.side-links{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;overflow:visible;margin-bottom:1.25rem}

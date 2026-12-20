@@ -3,32 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>성북구 아이랑 체험 예약 현황 | 우리 동네 빈자리</title>
-<meta name="description" content="성북구 어린이 체험 예약 상태를 서울시 공공서비스예약 데이터 기준으로 정리했습니다. 실제 접수 가능 여부는 공식 예약처에서 확인하세요.">
+<title>성북구 아이랑 갈 곳·체험 예약 | 우리 동네 빈자리</title>
+<meta name="description" content="성북구 어린이 체험 예약 상태와 축제·공연, 박물관·체험장 같은 갈 곳을 한 페이지에 모았습니다.">
 <link rel="canonical" href="https://uribinjari.kr/seongbuk/">
 <link rel="stylesheet" href="../style.css">
+<script src="../region.js" defer></script>
 </head>
-<body>
-<header><a class="brand" href="../">우리 동네 빈자리</a></header>
+<body data-region="서울 성북구" data-region-path="seongbuk/">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="i-nature" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 13c4 0 6-3 6-7-4 0-6 3-6 7z"/></symbol>
+<symbol id="i-park" viewBox="0 0 24 24"><path d="M12 3l6 9H6l6-9zM12 9l7 10H5l7-10zM12 19v2"/></symbol>
+<symbol id="i-make" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></symbol>
+<symbol id="i-kids" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 14c1 1.3 5 1.3 6 0M9 10h.01M15 10h.01"/></symbol>
+<symbol id="i-free" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-4-6-3-4 0M12 7c1.5-4 6-3 4 0"/></symbol>
+<symbol id="i-event" viewBox="0 0 24 24"><path d="M4 20l5-13 8 8-13 5zM14 6l1-3M18 10l3-1M17 5l2-2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+</defs></svg>
+<header><a class="brand" href="../">우리 동네 빈자리</a><a class="home-link" href="../#regions">지역 바꾸기</a></header>
+<div class="shell">
+<nav class="side" aria-label="지역 고르기"><p class="side-title">지역 고르기</p><div class="side-links"><a href="../seoul/" aria-current="page"><span>서울</span><b>555</b></a><a href="../gyeonggi/"><span>경기</span><b>341</b></a><a href="../incheon/"><span>인천</span><b>63</b></a><a href="../busan/"><span>부산</span><b>57</b></a><a href="../daegu/"><span>대구</span><b>46</b></a><a href="../daejeon/"><span>대전</span><b>30</b></a><a href="../ulsan/"><span>울산</span><b>37</b></a><a href="../sejong/"><span>세종</span><b>14</b></a><a href="../gangwon/"><span>강원</span><b>193</b></a><a href="../chungbuk/"><span>충북</span><b>82</b></a><a href="../chungnam/"><span>충남</span><b>104</b></a><a href="../jeonbuk/"><span>전북</span><b>111</b></a><a href="../jeonnam-gwangju/"><span>전남광주</span><b>208</b></a><a href="../gyeongbuk/"><span>경북</span><b>175</b></a><a href="../gyeongnam/"><span>경남</span><b>208</b></a><a href="../jeju/"><span>제주</span><b>82</b></a></div><p class="side-title">모아 보기</p><div class="side-links"><a href="../free/"><span>서울 무료 체험</span></a><a href="../kidscafe/"><span>서울형 키즈카페</span></a><a href="../#direct"><span>직접 확인한 강서·부천</span></a></div></nav>
 <main>
 <section class="hero" aria-labelledby="title">
 <p class="area">서울 성북구</p>
-<h1 id="title">성북구 아이랑 체험 예약 현황</h1>
-<p>성북구 체험 예약 상태를 한눈에 확인하세요.</p>
+<h1 id="title">성북구 아이랑 갈 곳·체험 예약</h1>
+<p>성북구에서 아이와 할 수 있는 것을 모았어요.</p>
 <p class="stamp">서울시 예약 데이터 기준: 2026년 12월 20일 09:29</p>
 </section>
-<section aria-labelledby="list-title">
-<h2 id="list-title">예약 목록</h2>
-<div class="cards">
+<section id="reserve"><h2>예약 체험</h2><p class="lead">접수중인 것부터 보여드려요</p><div class="cards">
 <article><p class="status">접수중</p><h3>[성북구](주말) 2026년 12월 북한산 숲길여행</h3><dl><div><dt>장소</dt><dd>북한산</dd></div><div><dt>대상</dt><dd>가족</dd></div><div><dt>비용</dt><dd>무료</dd></div><div><dt>접수 기간</dt><dd>12월 1일~12월 24일</dd></div><div><dt>이용 기간</dt><dd>12월 1일~12월 27일</dd></div><div><dt>시간</dt><dd>10:00~12:00</dd></div></dl><a class="official" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261201094735852706">공식 예약처에서 확인</a></article>
 <article><p class="status">접수중</p><h3>[성북구](주말) 2026년 12월 오동공원 숲길여행</h3><dl><div><dt>장소</dt><dd>오동공원(성북구)&gt;오동공원(성북구)</dd></div><div><dt>대상</dt><dd>가족</dd></div><div><dt>비용</dt><dd>무료</dd></div><div><dt>접수 기간</dt><dd>12월 1일~12월 24일</dd></div><div><dt>이용 기간</dt><dd>12월 1일~12월 27일</dd></div><div><dt>시간</dt><dd>10:00~12:00</dd></div></dl><a class="official" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261201095400148206">공식 예약처에서 확인</a></article>
 <article><p class="status">안내중</p><h3>[아동 대상] 메리 매직 크리스마스(마술공연) - 12/23(수), 13:00~14:30 (대기 접수 포함)</h3><dl><div><dt>장소</dt><dd>거점 5호 우리동네키움센터 (4층 놀이마루(다목적실))</dd></div><div><dt>대상</dt><dd>어린이</dd></div><div><dt>비용</dt><dd>무료</dd></div><div><dt>접수 기간</dt><dd>11월 25일~12월 15일</dd></div><div><dt>이용 기간</dt><dd>12월 23일~12월 23일</dd></div><div><dt>문의</dt><dd>070-5220-3661</dd></div></dl><a class="official" href="https://umppa.seoul.go.kr/icare/user/chilProgrm/orgideaExprnCtzn/BD_selectOrgideaExprnCtzn.do?q_progrmCl=1000&amp;q_placeCode=500&amp;q_progrmSn=3489">공식 예약처에서 확인</a></article>
 <article class="closed"><p class="status">마감</p><h3>[성북구](주말) 2026년 12월 개운산 숲길여행</h3><dl><div><dt>장소</dt><dd>개운산 생태체험관</dd></div><div><dt>대상</dt><dd>가족</dd></div><div><dt>비용</dt><dd>무료</dd></div><div><dt>접수 기간</dt><dd>12월 1일~12월 24일</dd></div><div><dt>이용 기간</dt><dd>12월 1일~12월 27일</dd></div><div><dt>시간</dt><dd>10:00~12:00</dd></div></dl><a class="official" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261201095131204988">공식 예약처에서 확인</a></article>
-</div>
-<p><a href="../kidscafe/#seongbuk">서울형 키즈카페 7곳 보기</a></p>
-<p class="note">상태는 서울시 공공서비스예약 데이터 기준이며 연계 시간 차이가 있을 수 있습니다. 실제 잔여석과 접수 가능 여부는 공식 예약처에서 확인하세요. 이 사이트는 예약이나 결제를 받지 않습니다. 자료: 서울시 공공서비스예약(서울 열린데이터광장, 공공누리 제1유형)</p>
-</section>
+</div><p><a href="../kidscafe/#seongbuk">서울형 키즈카페 7곳 보기</a></p></section>
+<section id="place-museum"><h2>박물관·과학관·미술관</h2><p class="lead">11곳</p><div class="grid" data-limit="24"><a class="pic" href="https://map.naver.com/p/search/%EA%B0%84%EC%86%A1%EB%AF%B8%EC%88%A0%EA%B4%80%28%EC%84%9C%EC%9A%B8%20%EB%B3%B4%ED%99%94%EA%B0%81%29" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg><img src="https://tong.visitkorea.or.kr/cms/resource/43/3464643_image2_1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pic-body"><strong>간송미술관(서울 보화각)</strong><span class="meta">서울특별시 성북구 성북로 102-11 (성북동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%EB%B0%95%EB%AC%BC%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg><img src="https://tong.visitkorea.or.kr/cms/resource/24/3540424_image2_1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pic-body"><strong>고려대학교 박물관</strong><span class="meta">서울특별시 성북구 안암로 145 (안암동5가)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%EB%8F%99%EB%8D%95%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90%20%EB%B0%95%EB%AC%BC%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg><img src="https://tong.visitkorea.or.kr/cms/resource/50/3533050_image2_1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pic-body"><strong>동덕여자대학교 박물관</strong><span class="meta">서울특별시 성북구 화랑로13길 60 (하월곡동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%EB%AA%85%EC%9B%90%EB%B0%95%EB%AC%BC%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg><img src="https://tong.visitkorea.or.kr/cms/resource/82/3084482_image2_1.JPG" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pic-body"><strong>명원박물관</strong><span class="meta">서울특별시 성북구 정릉로9길 68 (정릉동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%EC%84%B1%EB%B6%81%EA%B5%AC%EB%A6%BD%20%EC%B5%9C%EB%A7%8C%EB%A6%B0%EB%AF%B8%EC%88%A0%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg><img src="https://tong.visitkorea.or.kr/cms/resource/74/4168174_image2_1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pic-body"><strong>성북구립 최만린미술관</strong><span class="meta">서울특별시 성북구 솔샘로7길 23 (정릉동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%EC%84%B1%EC%8B%A0%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90%EB%B0%95%EB%AC%BC%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg><img src="https://tong.visitkorea.or.kr/cms/resource/90/3393190_image2_1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pic-body"><strong>성신여자대학교박물관</strong><span class="meta">서울특별시 성북구 보문로34다길 2 (돈암동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%EC%9A%B0%EB%A6%AC%EC%98%9B%EB%8F%8C%EB%B0%95%EB%AC%BC%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg><img src="https://tong.visitkorea.or.kr/cms/resource/15/3503215_image2_1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pic-body"><strong>우리옛돌박물관</strong><span class="meta">서울특별시 성북구 대사관로13길 66 (성북동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%ED%95%9C%EC%83%81%EC%88%98%EC%9E%90%EC%88%98%EB%B0%95%EB%AC%BC%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg><img src="https://tong.visitkorea.or.kr/cms/resource/71/3013371_image2_1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pic-body"><strong>한상수자수박물관</strong><span class="meta">서울특별시 성북구 성북로16길 4-10 (성북동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%EC%84%B1%EB%B6%81%EA%B5%AC%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg></span><span class="pic-body"><strong>성북구립미술관</strong><span class="meta">서울특별시 성북구 성북로 134 (성북동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%EC%84%B1%EB%B6%81%EC%84%A0%EC%9E%A0%EB%B0%95%EB%AC%BC%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg></span><span class="pic-body"><strong>성북선잠박물관</strong><span class="meta">서울특별시 성북구 성북로 96 (성북동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a>
+<a class="pic" href="https://map.naver.com/p/search/%ED%95%9C%EA%B5%AD%EA%B0%80%EA%B5%AC%EB%B0%95%EB%AC%BC%EA%B4%80" rel="noopener" data-sg="성북구"><span class="ph c-museum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg></span><span class="pic-body"><strong>한국가구박물관</strong><span class="meta">서울특별시 성북구 대사관로 121 (성북동)</span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</span></span></a></div></section>
+<p class="note foot-note">예약 상태는 서울시 공공서비스예약 데이터 기준이며 연계 시간 차이가 있을 수 있습니다. 실제 잔여석과 접수 가능 여부는 공식 예약처에서 확인하세요. 이 사이트는 예약이나 결제를 받지 않습니다. 자료: 서울시 공공서비스예약(서울 열린데이터광장, 공공누리 제1유형). 축제·공연 일정과 장소 정보는 바뀔 수 있으니 가기 전에 주최 측 안내를 확인하세요. 자료·사진: 한국관광공사 국문 관광정보 서비스, 한국문화정보원 문화포털</p>
 </main>
-<footer>우리 동네 빈자리 · 서울</footer>
+</div>
+<footer>우리 동네 빈자리 · 카드를 누르면 공식 안내나 지도로 이동합니다</footer>
 </body>
 </html>
