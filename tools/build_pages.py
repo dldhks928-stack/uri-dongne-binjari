@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 KST = dt.timezone(dt.timedelta(hours=9))
-BASE_URL = "https://dldhks928-stack.github.io/uri-dongne-binjari"
+BASE_URL = "https://uribinjari.kr"
 SOURCE_NOTE = (
     "상태는 서울시 공공서비스예약 데이터 기준이며 연계 시간 차이가 있을 수 있습니다. "
     "실제 잔여석과 접수 가능 여부는 공식 예약처에서 확인하세요. "

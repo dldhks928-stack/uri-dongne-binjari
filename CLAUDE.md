@@ -3,7 +3,8 @@
 강서·부천 어린이 체험과 공식 예약처를 안내하는 공개 사이트. 2026-12-19에 사장님 지시로 ChatGPT(Work)에서 Claude로 운영을 넘겨받음.
 
 ## 주소
-- 새 주소(Claude 운영): https://dldhks928-stack.github.io/uri-dongne-binjari/  (GitHub 저장소 dldhks928-stack/uri-dongne-binjari, main 브랜치의 docs 폴더만 공개됨)
+- 공식 주소(2026-12-20 사장님이 가비아에서 구매, 1년): https://uribinjari.kr/  — docs\CNAME 파일로 연결. 가비아 DNS에 A 레코드 4개(185.199.108~111.153)와 www CNAME(dldhks928-stack.github.io.) 설정됨. 도메인 만료·연장은 사장님 가비아 계정.
+- GitHub 기본 주소(자동으로 공식 주소로 넘어감): https://dldhks928-stack.github.io/uri-dongne-binjari/  (GitHub 저장소 dldhks928-stack/uri-dongne-binjari, main 브랜치의 docs 폴더만 공개됨)
 - 예전 주소(ChatGPT Sites, 12/18 내용에서 멈춤): https://weekend-kids-gangseo-bucheon.fastchestnut6.chatgpt.site/
 - 이 폴더(C:\Users\82103\ssulmolab-office\projects\uri-dongne-binjari)가 PC 작업본.
 
@@ -36,4 +37,5 @@
 - API 인증키는 config\ 폴더(저장소 제외)에만 둔다. 키를 출력하거나 docs\에 넣지 않는다.
 - API 상태(접수중·예약마감)는 "서울시 예약 데이터 ○시 기준"으로 기준 시각과 함께 적는다. 잔여석 숫자로 바꿔 쓰지 않는다.
 - 다음 단계: 지역·주말·무료·접수 예정 페이지와 체험별 페이지, sitemap 자동 생성. 기존 style.css 유지(전면 개편 아님).
-- 사장님 할 일: ① 열린데이터광장 인증키 ② 자체 도메인 여부 ③ 네이버 서치어드바이저·구글 서치 콘솔 로그인.
+- 사장님 할 일: ① 열린데이터광장 인증키(완료) ② 자체 도메인(완료: uribinjari.kr) ③ 네이버 서치어드바이저·구글 서치 콘솔 로그인(새 주소로 등록).
+- 2026-12-20 사장님 방향: 강서·부천 한정이 아니라 전국 대상으로 넓힌다. 첫 화면 구성은 시장조사 후 시안을 보여드리고 정한다.
