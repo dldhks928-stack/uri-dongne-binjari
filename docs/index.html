@@ -3,24 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>강서·부천 주말 아이 체험과 공식 예약 | 우리 동네 빈자리</title>
-<meta name="description" content="강서구와 부천시의 어린이 체험을 날짜, 대상, 비용으로 살펴보고 공식 예약처에서 접수 상태를 확인하세요.">
+<title>아이랑 갈 곳, 지금 신청되는 어린이 체험 | 우리 동네 빈자리</title>
+<meta name="description" content="서울 구별·부천 어린이 체험을 접수 상태와 마감일로 살펴보고 공식 예약처에서 신청하세요. 무료 체험과 서울형 키즈카페도 모았습니다.">
 <link rel="canonical" href="https://uribinjari.kr/">
 <meta name="naver-site-verification" content="705aa6ec75f10561c9321ab54e7dda4562681211" />
 <link rel="stylesheet" href="style.css">
 <script src="filters.js" defer></script>
+<script src="search.js" defer></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="i-nature" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 13c4 0 6-3 6-7-4 0-6 3-6 7z"/></symbol>
+<symbol id="i-park" viewBox="0 0 24 24"><path d="M12 3l6 9H6l6-9zM12 9l7 10H5l7-10zM12 19v2"/></symbol>
+<symbol id="i-make" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></symbol>
+<symbol id="i-kids" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 14c1 1.3 5 1.3 6 0M9 10h.01M15 10h.01"/></symbol>
+<symbol id="i-free" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-4-6-3-4 0M12 7c1.5-4 6-3 4 0"/></symbol>
+</defs></svg>
 <header><a class="brand" href="./">우리 동네 빈자리</a></header>
 <main>
 <section class="hero" aria-labelledby="title">
-<p class="area">서울 강서 · 경기 부천</p>
-<h1 id="title">이번 주말,<br>아이랑 어디 갈까?</h1>
-<p>날짜와 대상에 맞는 체험을 찾고 공식 예약처에서 접수 상태를 확인하세요.</p>
-<p class="stamp">공식 안내 확인 <time datetime="2026-12-20">2026년 12월 20일</time></p>
+<p class="area">서울 · 경기 부천</p>
+<h1 id="title">오늘, 아이랑<br>어디 가지?</h1>
+<p>지금 신청할 수 있는 체험부터 보여드려요.</p>
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="동네나 체험 이름 (예: 강서구, 박물관)" aria-label="체험 검색" autocomplete="off"></label>
 </section>
-<section aria-labelledby="list-title">
-<h2 id="list-title">어린이 체험 일정</h2>
+<!-- 서울데이터 시작 -->
+<section id="results-section" aria-live="polite" hidden>
+<div class="sec-head"><h2 id="results-title">검색 결과</h2><button type="button" class="clear" id="results-clear">지우기</button></div>
+<div class="minis" id="results"></div>
+<p class="note" id="results-note"></p>
+</section>
+<section aria-label="한눈에 보기">
+<div class="block stats">
+<button type="button" class="tile main" data-st="접수중" aria-pressed="false"><span>지금 접수중</span><b>75</b></button>
+<button type="button" class="tile" data-st="접수 예정" aria-pressed="false"><span>곧 열려요</span><b>17</b></button>
+<a class="tile" href="free/"><span>무료 체험</span><b>117</b></a>
+</div>
+<div class="block"><h2>뭐 하고 놀까?</h2><div class="cats">
+<button type="button" class="cat c-museum" data-cat="museum" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-museum"/></svg>박물관·전시</button>
+<button type="button" class="cat c-nature" data-cat="nature" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nature"/></svg>자연·과학</button>
+<button type="button" class="cat c-park" data-cat="park" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-park"/></svg>공원·숲</button>
+<button type="button" class="cat c-make" data-cat="make" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-make"/></svg>교육·만들기</button>
+<a class="cat c-kids" href="kidscafe/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kids"/></svg>키즈카페 138</a>
+<a class="cat c-free" href="free/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-free"/></svg>무료 모음</a>
+</div></div>
+<p class="note">서울시 예약 데이터 기준: 2026년 12월 20일 09:29</p>
+</section>
+<section aria-labelledby="closing-title">
+<h2 id="closing-title">서두르세요, 곧 마감</h2>
+<div class="minis"><a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260309213721928622" data-end="2026-12-23"><span class="ico c-park"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-park"/></svg></span><span class="mini-body"><span class="badges"><span class="badge due">12월 23일 마감</span><span class="badge free">무료</span></span><strong>[성동구] 매봉산 치유의 숲길-일반</strong><span class="meta">성동구 매봉산 치유의 숲길 · 성동구</span><span class="meta">가족(13세미만과 고령인경우 보호자1인당1인동반), 성인, 어르신, 청소년</span></span></a>
+<a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261201094735852706" data-end="2026-12-24"><span class="ico c-park"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-park"/></svg></span><span class="mini-body"><span class="badges"><span class="badge due">12월 24일 마감</span><span class="badge free">무료</span></span><strong>[성북구](주말) 2026년 12월 북한산 숲길여행</strong><span class="meta">북한산 · 성북구</span><span class="meta">가족</span></span></a>
+<a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261201095400148206" data-end="2026-12-24"><span class="ico c-park"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-park"/></svg></span><span class="mini-body"><span class="badges"><span class="badge due">12월 24일 마감</span><span class="badge free">무료</span></span><strong>[성북구](주말) 2026년 12월 오동공원 숲길여행</strong><span class="meta">오동공원(성북구)&gt;오동공원(성북구) · 성북구</span><span class="meta">가족</span></span></a>
+<a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261112135140775195" data-end="2026-12-25"><span class="ico c-make"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-make"/></svg></span><span class="mini-body"><span class="badges"><span class="badge due">12월 25일 마감</span></span><strong>슈링클스 &lt;크리스마스 모빌 만들기&gt;</strong><span class="meta">잠실한강공원 사각사각플레이스 · 송파구</span><span class="meta">성인(20000), 어린이(20000)</span></span></a>
+<a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260319151031723373" data-end="2026-12-26"><span class="ico c-park"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-park"/></svg></span><span class="mini-body"><span class="badges"><span class="badge due">12월 26일 마감</span><span class="badge free">무료</span></span><strong>[강동구]일자산 치유의 숲길- 산림치유 프로그램(화~토)</strong><span class="meta">일자산 치유의 숲길 · 강동구</span><span class="meta">가족, 성인, 어르신, 여성</span></span></a>
+<a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261024103358770720" data-end="2026-12-26"><span class="ico c-nature"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nature"/></svg></span><span class="mini-body"><span class="badges"><span class="badge due">12월 26일 마감</span></span><strong>(토,일) 12월 불암산나비정원 곤충아카데미 -장수풍뎅이 표본교실-</strong><span class="meta">불암산 나비정원 · 노원구</span><span class="meta">초등학생</span></span></a></div>
+</section>
+<section aria-labelledby="opening-title">
+<h2 id="opening-title">곧 접수가 열려요</h2>
+<div class="minis"><a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261211092928229718" data-begin="2026-12-21"><span class="ico c-make"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-make"/></svg></span><span class="mini-body"><span class="badges"><span class="badge soon">12월 21일 접수 시작</span><span class="badge free">무료</span></span><strong>[청계천박물관] 2027년 겨울방학 가족 교육 &lt;뚝딱뚝딱! 청계천 판잣집&gt; 모집 안내</strong><span class="meta">청계천박물관(성동구) · 성동구</span><span class="meta">가족(예비 초등학교 2~4학년 어린이를 동반한 가족)</span></span></a>
+<a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261210140537110053" data-begin="2026-12-22"><span class="ico c-make"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-make"/></svg></span><span class="mini-body"><span class="badges"><span class="badge soon">12월 22일 접수 시작</span><span class="badge free">무료</span></span><strong>2027년 우리 가족 박물관 여행(겨울방학) 수강생 모집 (1~8회차)</strong><span class="meta">서울역사박물관 · 종로구</span><span class="meta">가족(초등학생을 동반한 가족(미취학 아동 및 중고생 참여 불가))</span></span></a>
+<a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261205165229875886" data-begin="2026-12-22"><span class="ico c-make"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-make"/></svg></span><span class="mini-body"><span class="badges"><span class="badge soon">12월 22일 접수 시작</span><span class="badge free">무료</span></span><strong>[1월 송파 청년아티스트센터 프로그램] 꼬마 김홍도 되기 (초등 3학년~6학년/무료)</strong><span class="meta">송파 청년아티스트센터 · 송파구</span><span class="meta">초등학생(3~6학년)</span></span></a>
+<a class="mini" href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261212134919156916" data-begin="2026-12-22"><span class="ico c-make"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-make"/></svg></span><span class="mini-body"><span class="badges"><span class="badge soon">12월 22일 접수 시작</span><span class="badge free">무료</span></span><strong>[1월 송파 청년아티스트센터 프로그램] 새해 소망을 그려요 (초등학생/무료)</strong><span class="meta">송파 청년아티스트센터 · 송파구</span><span class="meta">초등학생</span></span></a></div>
+</section>
+<section aria-labelledby="region-title">
+<h2 id="region-title">어느 지역이 궁금하세요?</h2>
+<div class="chips"><a class="chip" href="gangdong/">강동구 7</a><a class="chip" href="gangbuk/">강북구 1</a><a class="chip" href="gangseo/">강서구 25</a><a class="chip" href="gwanak/">관악구 1</a><a class="chip" href="gwangjin/">광진구 2</a><a class="chip" href="guro/">구로구 2</a><a class="chip" href="geumcheon/">금천구 5</a><a class="chip" href="nowon/">노원구 25</a><a class="chip" href="dobong/">도봉구 13</a><a class="chip" href="dongdaemun/">동대문구 2</a><a class="chip" href="dongjak/">동작구 1</a><a class="chip" href="mapo/">마포구 9</a><a class="chip" href="seodaemun/">서대문구 4</a><a class="chip" href="seongdong/">성동구 11</a><a class="chip" href="seongbuk/">성북구 4</a><a class="chip" href="songpa/">송파구 16</a><a class="chip" href="yangcheon/">양천구 1</a><a class="chip" href="yeongdeungpo/">영등포구 9</a><a class="chip" href="yongsan/">용산구 8</a><a class="chip" href="eunpyeong/">은평구 1</a><a class="chip" href="jongno/">종로구 16</a><a class="chip" href="junggu/">중구 3</a><a class="chip" href="jungnang/">중랑구 1</a><a class="chip" href="seoul-all/">서울 전체 3</a><a class="chip" href="#direct">경기 부천</a><span class="chip off">인천·경기·부산 등 준비 중</span></div>
+<p class="note">상태는 서울시 공공서비스예약 데이터 기준이며 연계 시간 차이가 있을 수 있습니다. 실제 잔여석과 접수 가능 여부는 공식 예약처에서 확인하세요. 이 사이트는 예약이나 결제를 받지 않습니다. 자료: 서울시 공공서비스예약(서울 열린데이터광장, 공공누리 제1유형)</p>
+</section>
+<!-- 서울데이터 끝 -->
+<section id="direct" aria-labelledby="list-title">
+<h2 id="list-title">직접 확인한 강서·부천 체험</h2>
+<p class="stamp">공식 안내 확인 <time datetime="2026-12-20">2026년 12월 20일</time></p>
 <form id="filters" hidden>
 <label>지역 <select name="area"><option value="">전체 지역</option><option value="gangseo">강서구</option><option value="bucheon">부천시</option></select></label>
 <label>일정 <select name="date"><option value="">전체 일정</option><option value="weekend">주말 일정 공개</option></select></label>
@@ -57,13 +112,8 @@
 </article>
 </div>
 <p class="note">행사 날짜는 기관의 상세 공지를 기준으로 합니다. 여석은 확인한 회차와 시각이 있을 때만 표시하며, 마지막 확인에서 4시간이 지나면 공식 예약처 확인으로 바뀝니다. 이 사이트는 기관 안내를 정리하며 예약이나 결제를 받지 않습니다.</p>
-<!-- 서울데이터 시작 -->
-<h2>서울 구별 아이 체험</h2>
-<p><a href="gangdong/">강동구 7개(접수중 4)</a> · <a href="gangbuk/">강북구 1개(접수중 0)</a> · <a href="gangseo/">강서구 25개(접수중 13)</a> · <a href="gwanak/">관악구 1개(접수중 0)</a> · <a href="gwangjin/">광진구 2개(접수중 1)</a> · <a href="guro/">구로구 2개(접수중 1)</a> · <a href="geumcheon/">금천구 5개(접수중 1)</a> · <a href="nowon/">노원구 25개(접수중 14)</a> · <a href="dobong/">도봉구 13개(접수중 0)</a> · <a href="dongdaemun/">동대문구 2개(접수중 0)</a> · <a href="dongjak/">동작구 1개(접수중 0)</a> · <a href="mapo/">마포구 9개(접수중 5)</a> · <a href="seodaemun/">서대문구 4개(접수중 3)</a> · <a href="seongdong/">성동구 11개(접수중 2)</a> · <a href="seongbuk/">성북구 4개(접수중 2)</a> · <a href="songpa/">송파구 16개(접수중 11)</a> · <a href="yangcheon/">양천구 1개(접수중 1)</a> · <a href="yeongdeungpo/">영등포구 9개(접수중 3)</a> · <a href="yongsan/">용산구 8개(접수중 3)</a> · <a href="eunpyeong/">은평구 1개(접수중 1)</a> · <a href="jongno/">종로구 16개(접수중 8)</a> · <a href="junggu/">중구 3개(접수중 1)</a> · <a href="jungnang/">중랑구 1개(접수중 1)</a> · <a href="seoul-all/">서울 전체 3개(접수중 0)</a></p>
-<p><a href="kidscafe/">서울형 키즈카페 138곳(접수중 138)</a> · <a href="free/">무료 체험 117개(접수중 57)</a></p>
-<!-- 서울데이터 끝 -->
 </section>
 </main>
-<footer>우리 동네 빈자리 · 강서·부천</footer>
+<footer>우리 동네 빈자리 · 카드를 누르면 공식 예약처로 이동합니다</footer>
 </body>
 </html>

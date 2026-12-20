@@ -26,7 +26,8 @@ STATUS_LABEL = {
     "안내중": "접수 예정",
     "예약마감": "마감",
 }
-STATUS_ORDER = {"접수중": 0, "접수 예정": 1, "마감": 2}
+STATUS_ORDER = {"접수중": 0, "접수 예정": 1, "안내중": 2, "마감": 3}
+TODAY = dt.datetime.now(KST).date()
 
 DISTRICT_SLUGS = {
     "강남구": "gangnam",
@@ -101,6 +102,16 @@ def map_status(raw_status: str) -> str:
     return STATUS_LABEL.get(raw_status, raw_status or "안내")
 
 
+def status_of(item: Dict[str, Any]) -> str:
+    """접수 시작일이 아직 오지 않은 '안내중'만 '접수 예정'으로 부른다."""
+    label = map_status(str(item.get("status", "")))
+    if label == "접수 예정":
+        begin = parse_dt(str(item.get("rcpt_begin", "")))
+        if not begin or begin.date() <= TODAY:
+            return "안내중"
+    return label
+
+
 def is_kidscafe(item: Dict[str, Any]) -> bool:
     return "키즈카페" in str(item.get("name", ""))
 
@@ -116,7 +127,7 @@ def sort_items(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return sorted(
         items,
         key=lambda item: (
-            STATUS_ORDER.get(map_status(str(item.get("status", ""))), 99),
+            STATUS_ORDER.get(status_of(item), 99),
             rcpt_end_key(item),
             str(item.get("name", "")),
         ),
@@ -124,7 +135,7 @@ def sort_items(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 def build_card(item: Dict[str, Any]) -> str:
-    status = map_status(str(item.get("status", "")))
+    status = status_of(item)
     closed_class = ' class="closed"' if status == "마감" else ""
     name = escape_text(item.get("name", ""))
     place = escape_text(item.get("place", ""))
@@ -235,42 +246,164 @@ def build_empty_page_html(
     )
 
 
-def build_index_links(district_counts: Dict[str, Dict[str, int]], kidscafe_count: Dict[str, int], free_count: Dict[str, int]) -> str:
-    links: List[str] = []
+CATEGORY_BY_MINCLASS = {
+    "전시/관람": "museum",
+    "역사": "museum",
+    "자연/과학": "nature",
+    "공원탐방": "park",
+    "산림여가": "park",
+}
+
+
+def category_of(item: Dict[str, Any]) -> str:
+    if is_kidscafe(item):
+        return "kids"
+    return CATEGORY_BY_MINCLASS.get(str(item.get("minclass", "")), "make")
+
+
+def date_only(value: str) -> str:
+    parsed = parse_dt(value)
+    return parsed.date().isoformat() if parsed else ""
+
+
+def icon_svg(name: str) -> str:
+    return f'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+
+def build_mini_card(item: Dict[str, Any]) -> str:
+    status = status_of(item)
+    category = category_of(item)
+    end = date_only(str(item.get("rcpt_end", "")))
+    begin = date_only(str(item.get("rcpt_begin", "")))
+    attrs = ""
+    badges: List[str] = []
+    if status == "접수중" and end:
+        attrs = f' data-end="{end}"'
+        badges.append(f'<span class="badge due">{escape_text(to_month_day(str(item.get("rcpt_end", ""))))} 마감</span>')
+    elif status == "접수 예정" and begin:
+        attrs = f' data-begin="{begin}"'
+        badges.append(f'<span class="badge soon">{escape_text(to_month_day(str(item.get("rcpt_begin", ""))))} 접수 시작</span>')
+    else:
+        badges.append(f'<span class="badge">{escape_text(status)}</span>')
+    if item.get("pay") == "무료":
+        badges.append('<span class="badge free">무료</span>')
+    place_line = " · ".join(part for part in (str(item.get("place", "") or ""), str(item.get("area", "") or "")) if part)
+    target = str(item.get("target", "") or "")
+    target_line = f'<span class="meta">{escape_text(target)}</span>' if target else ""
+    return (
+        f'<a class="mini" href="{escape_text(item.get("url", ""))}"{attrs}>'
+        f'<span class="ico c-{category}">{icon_svg(category)}</span>'
+        f'<span class="mini-body"><span class="badges">{"".join(badges)}</span>'
+        f'<strong>{escape_text(item.get("name", ""))}</strong>'
+        f'<span class="meta">{escape_text(place_line)}</span>{target_line}</span></a>'
+    )
+
+
+def build_search_index(path: Path, items: List[Dict[str, Any]], fetched_at: str) -> None:
+    rows = []
+    for item in items:
+        rows.append(
+            {
+                "n": str(item.get("name", "") or ""),
+                "a": str(item.get("area", "") or ""),
+                "p": str(item.get("place", "") or ""),
+                "t": str(item.get("target", "") or ""),
+                "pay": str(item.get("pay", "") or ""),
+                "s": status_of(item),
+                "c": category_of(item),
+                "u": str(item.get("url", "") or ""),
+                "e": date_only(str(item.get("rcpt_end", ""))),
+                "b": date_only(str(item.get("rcpt_begin", ""))),
+            }
+        )
+    path.write_text(json.dumps({"fetched_at": fetched_at, "items": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def build_index_links(
+    district_counts: Dict[str, Dict[str, int]],
+    kidscafe_count: Dict[str, int],
+    free_count: Dict[str, int],
+    items: List[Dict[str, Any]],
+    fetched_line: str,
+    today: dt.date,
+) -> str:
+    programs = [item for item in items if not is_kidscafe(item)]
+    def for_families(item: Dict[str, Any]) -> bool:
+        text = str(item.get("name", "")) + str(item.get("target", ""))
+        return "단체" not in text and "기관" not in text
+
+    open_items = [item for item in programs if status_of(item) == "접수중"]
+    soon_items = [item for item in programs if status_of(item) == "접수 예정"]
+    closing = sorted(
+        [item for item in open_items if for_families(item) and (parse_dt(str(item.get("rcpt_end", ""))) or dt.datetime.max).date() >= today],
+        key=lambda item: (rcpt_end_key(item), str(item.get("name", ""))),
+    )[:6]
+    opening = sorted(
+        [item for item in soon_items if for_families(item)],
+        key=lambda item: (parse_dt(str(item.get("rcpt_begin", ""))) or dt.datetime.max, str(item.get("name", ""))),
+    )[:4]
+
+    chips: List[str] = []
     for area in DISTRICT_ORDER:
         counts = district_counts.get(area)
         if not counts:
             continue
-        slug = DISTRICT_SLUGS[area]
-        links.append(f"<a href=\"{slug}/\">{area} {counts['total']}개(접수중 {counts['open']})</a>")
-    district_line = " · ".join(links) if links else "지금 표시할 일정이 없습니다"
-    return (
-        f"{MARKER_START}\n"
-        "<h2>서울 구별 아이 체험</h2>\n"
-        f"<p>{district_line}</p>\n"
-        "<p>"
-        f"<a href=\"kidscafe/\">서울형 키즈카페 {kidscafe_count['total']}곳(접수중 {kidscafe_count['open']})</a> · "
-        f"<a href=\"free/\">무료 체험 {free_count['total']}개(접수중 {free_count['open']})</a>"
-        "</p>\n"
-        f"{MARKER_END}"
-    )
+        chips.append(f'<a class="chip" href="{DISTRICT_SLUGS[area]}/">{area} {counts["total"]}</a>')
+    chips.append('<a class="chip" href="#direct">경기 부천</a>')
+    chips.append('<span class="chip off">인천·경기·부산 등 준비 중</span>')
+
+    parts = [
+        MARKER_START,
+        '<section id="results-section" aria-live="polite" hidden>',
+        '<div class="sec-head"><h2 id="results-title">검색 결과</h2><button type="button" class="clear" id="results-clear">지우기</button></div>',
+        '<div class="minis" id="results"></div>',
+        '<p class="note" id="results-note"></p>',
+        "</section>",
+        '<section aria-label="한눈에 보기">',
+        '<div class="block stats">',
+        f'<button type="button" class="tile main" data-st="접수중" aria-pressed="false"><span>지금 접수중</span><b>{len(open_items)}</b></button>',
+        f'<button type="button" class="tile" data-st="접수 예정" aria-pressed="false"><span>곧 열려요</span><b>{len(soon_items)}</b></button>',
+        f'<a class="tile" href="free/"><span>무료 체험</span><b>{free_count["total"]}</b></a>',
+        "</div>",
+        '<div class="block"><h2>뭐 하고 놀까?</h2><div class="cats">',
+        f'<button type="button" class="cat c-museum" data-cat="museum" aria-pressed="false">{icon_svg("museum")}박물관·전시</button>',
+        f'<button type="button" class="cat c-nature" data-cat="nature" aria-pressed="false">{icon_svg("nature")}자연·과학</button>',
+        f'<button type="button" class="cat c-park" data-cat="park" aria-pressed="false">{icon_svg("park")}공원·숲</button>',
+        f'<button type="button" class="cat c-make" data-cat="make" aria-pressed="false">{icon_svg("make")}교육·만들기</button>',
+        f'<a class="cat c-kids" href="kidscafe/">{icon_svg("kids")}키즈카페 {kidscafe_count["total"]}</a>',
+        f'<a class="cat c-free" href="free/">{icon_svg("free")}무료 모음</a>',
+        "</div></div>",
+        f'<p class="note">서울시 예약 데이터 기준: {escape_text(fetched_line)}</p>',
+        "</section>",
+        '<section aria-labelledby="closing-title">',
+        '<h2 id="closing-title">서두르세요, 곧 마감</h2>',
+        '<div class="minis">' + "\n".join(build_mini_card(item) for item in closing) + "</div>" if closing else "<p>지금 표시할 일정이 없습니다</p>",
+        "</section>",
+    ]
+    if opening:
+        parts += [
+            '<section aria-labelledby="opening-title">',
+            '<h2 id="opening-title">곧 접수가 열려요</h2>',
+            '<div class="minis">' + "\n".join(build_mini_card(item) for item in opening) + "</div>",
+            "</section>",
+        ]
+    parts += [
+        '<section aria-labelledby="region-title">',
+        '<h2 id="region-title">어느 지역이 궁금하세요?</h2>',
+        '<div class="chips">' + "".join(chips) + "</div>",
+        f'<p class="note">{escape_text(SOURCE_NOTE)} {escape_text(SOURCE_CREDIT)}</p>',
+        "</section>",
+        MARKER_END,
+    ]
+    return "\n".join(parts)
 
 
-def update_index_html(index_path: Path, district_counts: Dict[str, Dict[str, int]], kidscafe_count: Dict[str, int], free_count: Dict[str, int]) -> None:
+def update_index_html(index_path: Path, block: str) -> None:
     original = index_path.read_text(encoding="utf-8")
-    block = build_index_links(district_counts, kidscafe_count, free_count)
-
     pattern = re.compile(r"<!-- 서울데이터 시작 -->.*?<!-- 서울데이터 끝 -->", re.DOTALL)
-    if pattern.search(original):
-        updated = pattern.sub(block, original)
-    else:
-        needle = "</section>"
-        pos = original.rfind(needle)
-        if pos == -1:
-            raise RuntimeError("index.html에서 </section>을 찾지 못했습니다.")
-        updated = original[:pos] + block + "\n" + original[pos:]
-
-    index_path.write_text(updated, encoding="utf-8")
+    if not pattern.search(original):
+        raise RuntimeError("index.html에서 서울데이터 표시를 찾지 못했습니다.")
+    index_path.write_text(pattern.sub(lambda _: block, original), encoding="utf-8")
 
 
 def build_sitemap(sitemap_path: Path, lastmod_date: str, page_paths: List[str]) -> None:
@@ -286,7 +419,7 @@ def build_sitemap(sitemap_path: Path, lastmod_date: str, page_paths: List[str]) 
 
 
 def count_open(items: List[Dict[str, Any]]) -> int:
-    return sum(1 for item in items if map_status(str(item.get("status", ""))) == "접수중")
+    return sum(1 for item in items if status_of(item) == "접수중")
 
 
 def main() -> int:
@@ -399,7 +532,12 @@ def main() -> int:
 
     kidscafe_count = {"total": len(kidscafe_flat), "open": count_open(kidscafe_flat)}
     free_count = {"total": len(free_flat), "open": count_open(free_flat)}
-    update_index_html(docs / "index.html", district_counts, kidscafe_count, free_count)
+    today = dt.datetime.now(KST).date()
+    update_index_html(
+        docs / "index.html",
+        build_index_links(district_counts, kidscafe_count, free_count, items, fetched_line, today),
+    )
+    build_search_index(docs / "search.json", items, fetched_at)
     build_sitemap(docs / "sitemap.xml", lastmod_date, generated_paths)
 
     print(
