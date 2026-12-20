@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T16:50:33+09:00",
+ "fetched_at": "2026-12-21T08:50:46+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
   {
@@ -105,23 +105,6 @@
    "detail_done": true
   },
   {
-   "id": "tour-4076709",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "문구전 2026 겨울",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "place": "",
-   "addr": "경기도 고양시 일산서구 킨텍스로 217-59 (대화동)",
-   "sido": "경기",
-   "sigungu": "고양시",
-   "tel": "02-6010-9536",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/57/4180757_image2_1.jpg",
-   "url": "https://comicw.co.kr/",
-   "kid": false,
-   "detail_done": true
-  },
-  {
    "id": "tour-3488421",
    "src": "tour",
    "kind": "축제·행사",
@@ -136,6 +119,25 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/10/4272610_image2_1.jpg",
    "url": "https://www.ntok.go.kr/sasc",
    "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "culture-412659",
+   "src": "culture",
+   "kind": "공연",
+   "genre": "연극",
+   "title": "[수원] 권정생 옴니버스 인형극",
+   "start": "2026-12-25",
+   "end": "2026-12-27",
+   "place": "애기똥풀 인형극장 3F",
+   "addr": "",
+   "sido": "경기",
+   "sigungu": "수원시",
+   "tel": "070-8222-8373",
+   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026120821172383208.gif",
+   "url": "https://nol.yanolja.com/ticket/products/26017389",
+   "kid": true,
+   "price": "전석 20,000원",
    "detail_done": true
   },
   {
@@ -223,23 +225,6 @@
    "url": "https://booking.naver.com/booking/12/bizes/1196262",
    "kid": true,
    "price": "전석 35,000원",
-   "detail_done": true
-  },
-  {
-   "id": "tour-4258191",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "영주로와 시간여행 페스타",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "place": "",
-   "addr": "경상북도 영주시 영주로215번길 5-3 (영주동) 빨강인형극장 영주로 분수대 일원 및 자율상권구역",
-   "sido": "경북",
-   "sigungu": "영주시",
-   "tel": "054-631-299902-2135-8505",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/43/4266943_image2_1.png",
-   "url": "",
-   "kid": false,
    "detail_done": true
   },
   {
@@ -1004,40 +989,6 @@
    "detail_done": true
   },
   {
-   "id": "tour-3315407",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "2026 제5차 제물포웨이브마켓",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "place": "",
-   "addr": "인천광역시 제물포구 월미로 33 (북성동1가)",
-   "sido": "인천",
-   "sigungu": "제물포구",
-   "tel": "010-9265-3796",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/34/4188834_image2_1.jpg",
-   "url": "https://www.instagram.com/jemulpowav_official",
-   "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "tour-3522322",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "오슬로우 빈티지 크리스마스 마켓",
-   "start": "2026-12-04",
-   "end": "2026-12-20",
-   "place": "",
-   "addr": "인천광역시 제물포구 월미로 33 (북성동1가)",
-   "sido": "인천",
-   "sigungu": "제물포구",
-   "tel": "010-2258-9475",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/24/4136124_image2_1.jpg",
-   "url": "https://ohslowmarket.com/",
-   "kid": false,
-   "detail_done": true
-  },
-  {
    "id": "tour-2433596",
    "src": "tour",
    "kind": "축제·행사",
@@ -1052,6 +1003,25 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/76/4029576_image2_1.jpg",
    "url": "https://www.kh.or.kr/",
    "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "culture-412496",
+   "src": "culture",
+   "kind": "공연",
+   "genre": "뮤지컬/오페라",
+   "title": "[완도] 가족뮤지컬 백설공주",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "place": "완도문화예술의전당",
+   "addr": "전남광주통합특별시 완도군 완도읍 개포로159번길 55 완도문화예술의전당",
+   "sido": "전남광주",
+   "sigungu": "완도군",
+   "tel": "061-550-5472",
+   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026120721171624718.jpg",
+   "url": "https://www.ticketlink.co.kr/product/67491",
+   "kid": true,
+   "price": "전석 10,000원",
    "detail_done": true
   },
   {
@@ -1205,6 +1175,25 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg",
    "url": "https://www.gongjugunbam.com/",
    "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "culture-414274",
+   "src": "culture",
+   "kind": "공연",
+   "genre": "뮤지컬/오페라",
+   "title": "[청주] 어린이가족뮤지컬 투명물고기",
+   "start": "2026-12-24",
+   "end": "2027-01-18",
+   "place": "소극장 쇠내골",
+   "addr": "충청북도 청주시 상당구 단재로 28 A동 2층 1호 소극장 쇠내골",
+   "sido": "충북",
+   "sigungu": "청주시",
+   "tel": "010-6889-7388",
+   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026121921171361614.gif",
+   "url": "https://nol.yanolja.com/ticket/products/26017732",
+   "kid": true,
+   "price": "전석 50,000원",
    "detail_done": true
   },
   {
