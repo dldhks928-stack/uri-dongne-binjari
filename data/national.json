@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T16:51:00+09:00",
+ "fetched_at": "2026-12-22T08:50:58+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
   {
@@ -102,6 +102,25 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/18/4016918_image2_1.jpg",
    "url": "https://gcwcf.or.kr/w1_c_6_1/5",
    "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "culture-410693",
+   "src": "culture",
+   "kind": "공연",
+   "genre": "기타",
+   "title": "[시흥] 어린이 서커스 매직쇼",
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "place": "시흥ABC행복학습센터 ABC홀",
+   "addr": "경기도 시흥시 소래산길 11 ABC홀",
+   "sido": "경기",
+   "sigungu": "시흥시",
+   "tel": "070-4700-9095",
+   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026120321264324617.gif",
+   "url": "https://nol.yanolja.com/ticket/products/26015581",
+   "kid": true,
+   "price": "전석 30,000원",
    "detail_done": true
   },
   {
@@ -279,6 +298,23 @@
    "detail_done": true
   },
   {
+   "id": "tour-3075387",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "영양꽁꽁겨울축제",
+   "start": "2027-01-08",
+   "end": "2027-01-24",
+   "place": "",
+   "addr": "경상북도 영양군 영양읍 현리 670번지 현리 빙상장일원",
+   "sido": "경북",
+   "sigungu": "영양군",
+   "tel": "054-680-6450~6453",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/74/4287974_image2_1.jpeg",
+   "url": "http://yywinter.kr/",
+   "kid": false,
+   "detail_done": true
+  },
+  {
    "id": "tour-2641128",
    "src": "tour",
    "kind": "축제·행사",
@@ -412,25 +448,6 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/92/4185492_image2_1.jpg",
    "url": "",
    "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "culture-409943",
-   "src": "culture",
-   "kind": "공연",
-   "genre": "음악/콘서트",
-   "title": "오디뮤직 가족음악회: 크리스마스 선물",
-   "start": "2026-12-21",
-   "end": "2026-12-21",
-   "place": "산울림소극장",
-   "addr": "서울특별시 마포구 와우산로 157 산울림 소극장",
-   "sido": "서울",
-   "sigungu": "마포구",
-   "tel": "[홈페이지 참고]",
-   "img": "https://www.culture.go.kr/upload/rdf/26/11/rdf_202611292118552198.gif",
-   "url": "https://nol.yanolja.com/ticket/products/26016928",
-   "kid": true,
-   "price": "전석 50,000원",
    "detail_done": true
   },
   {

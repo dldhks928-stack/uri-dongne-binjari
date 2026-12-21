@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T08:50:46+09:00",
+ "fetched_at": "2026-12-22T08:50:58+09:00",
  "source": "한국관광공사 국문 관광정보 서비스",
  "items": [
   {
@@ -1045,7 +1045,7 @@
    "sido": "강원",
    "sigungu": "원주시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/02/3557102_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/79/4136779_image2_1.jpg"
   },
   {
    "id": "place-2470366",
@@ -1056,7 +1056,7 @@
    "sido": "강원",
    "sigungu": "원주시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/63/3558463_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/10/4136810_image2_1.jpg"
   },
   {
    "id": "place-2736542",
@@ -1178,6 +1178,17 @@
    "sigungu": "인제군",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/14/3038614_image2_1.jpg"
+  },
+  {
+   "id": "place-4287998",
+   "title": "M650 박물관",
+   "cat": "museum",
+   "type": "문화시설",
+   "addr": "강원특별자치도 정선군 사북읍 하이원길 57-3",
+   "sido": "강원",
+   "sigungu": "정선군",
+   "tel": "",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/27/4275127_image2_1.jpg"
   },
   {
    "id": "place-2711379",
@@ -4939,7 +4950,7 @@
    "sido": "경기",
    "sigungu": "이천시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/80/3304780_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/65/4172665_image2_1.jpg"
   },
   {
    "id": "place-2763838",
@@ -6229,17 +6240,6 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/36/4075236_image2_1.JPG"
   },
   {
-   "id": "place-3075672",
-   "title": "김해 가야테마파크 눈썰매장",
-   "cat": "play",
-   "type": "레포츠",
-   "addr": "경상남도 김해시 가야테마길 161 (어방동)",
-   "sido": "경남",
-   "sigungu": "김해시",
-   "tel": "",
-   "img": ""
-  },
-  {
    "id": "place-3060325",
    "title": "김해가야딸기테마파크",
    "cat": "play",
@@ -6260,6 +6260,17 @@
    "sigungu": "김해시",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/37/3534537_image2_1.jpg"
+  },
+  {
+   "id": "place-3075672",
+   "title": "김해가야테마파크 눈썰매장",
+   "cat": "play",
+   "type": "레포츠",
+   "addr": "경상남도 김해시 가야테마길 161 (어방동)",
+   "sido": "경남",
+   "sigungu": "김해시",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-2710790",
@@ -8426,7 +8437,7 @@
    "sido": "경북",
    "sigungu": "김천시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/49/3513149_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/10/4178710_image2_1.jpg"
   },
   {
    "id": "place-2781627",
@@ -8448,7 +8459,7 @@
    "sido": "경북",
    "sigungu": "김천시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/13/3513313_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/65/4177965_image2_1.jpg"
   },
   {
    "id": "place-3303173",
@@ -10285,7 +10296,7 @@
    "sido": "대구",
    "sigungu": "수성구",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/85/3008585_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/31/4178031_image2_1.jpg"
   },
   {
    "id": "place-3397707",
@@ -10296,7 +10307,7 @@
    "sido": "대구",
    "sigungu": "수성구",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/05/3401505_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/49/4178049_image2_1.jpg"
   },
   {
    "id": "place-1856967",
@@ -10604,7 +10615,7 @@
    "sido": "대전",
    "sigungu": "유성구",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/39/3031739_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/68/4169768_image2_1.jpg"
   },
   {
    "id": "place-128344",
@@ -11286,7 +11297,7 @@
    "sido": "서울",
    "sigungu": "강남구",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/74/2778974_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/77/2778977_image2_1.jpg"
   },
   {
    "id": "place-2552251",
@@ -11540,6 +11551,17 @@
    "sigungu": "강서구",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/95/4078195_image2_1.jpg"
+  },
+  {
+   "id": "place-4287748",
+   "title": "기생충박물관",
+   "cat": "museum",
+   "type": "문화시설",
+   "addr": "서울특별시 강서구 화곡로 333 (화곡동)",
+   "sido": "서울",
+   "sigungu": "강서구",
+   "tel": "",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/52/4254252_image2_1.jpg"
   },
   {
    "id": "place-3331253",
@@ -13827,7 +13849,7 @@
    "sido": "울산",
    "sigungu": "남구",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/07/3510807_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/12/4134512_image2_1.jpg"
   },
   {
    "id": "place-1556541",
@@ -14697,6 +14719,17 @@
    "sigungu": "옹진군",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/01/4068101_image2_1.jpg"
+  },
+  {
+   "id": "place-4287747",
+   "title": "백령 점박이물범 생태관광체험센터",
+   "cat": "nature",
+   "type": "관광지",
+   "addr": "인천광역시 옹진군 백령면 백령로254번길 306",
+   "sido": "인천",
+   "sigungu": "옹진군",
+   "tel": "",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/28/4188128_image2_1.jpg"
   },
   {
    "id": "place-127851",
@@ -17237,7 +17270,7 @@
    "sido": "전북",
    "sigungu": "군산시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/25/2987025_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/11/4133911_image2_1.jpg"
   },
   {
    "id": "place-2606117",
@@ -17271,6 +17304,17 @@
    "sigungu": "군산시",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/64/4112864_image2_1.jpg"
+  },
+  {
+   "id": "place-2708149",
+   "title": "호남관세박물관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "전북특별자치도 군산시 해망로 244-7",
+   "sido": "전북",
+   "sigungu": "군산시",
+   "tel": "",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/96/4133896_image2_1.jpg"
   },
   {
    "id": "place-3062455",
@@ -17732,7 +17776,7 @@
    "sido": "전북",
    "sigungu": "익산시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/08/3573508_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/27/4183227_image2_1.jpg"
   },
   {
    "id": "place-2790917",
@@ -17776,7 +17820,7 @@
    "sido": "전북",
    "sigungu": "익산시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/24/3573724_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/33/4183233_image2_1.jpg"
   },
   {
    "id": "place-1582354",
@@ -20174,7 +20218,7 @@
    "sido": "충남",
    "sigungu": "태안군",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/90/4179190_image2_1.jpg"
   },
   {
    "id": "place-1400236",
@@ -20812,7 +20856,7 @@
    "sido": "충북",
    "sigungu": "청주시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/14/2769614_image2_1.jpg"
   },
   {
    "id": "place-129779",
