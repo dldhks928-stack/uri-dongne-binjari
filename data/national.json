@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22T16:50:56+09:00",
+ "fetched_at": "2026-12-23T08:50:43+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
   {
@@ -228,6 +228,23 @@
    "detail_done": true
   },
   {
+   "id": "tour-2640223",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "「거제, 크리스마스의 기적」메러디스 빅토리호 입항식 행사",
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "place": "",
+   "addr": "경상남도 거제시 장승포동 685-3 흥남철수기념공원&장승포항 수변공원",
+   "sido": "경남",
+   "sigungu": "거제시",
+   "tel": "055-639-8193",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/25/4288625_image2_1.jpg",
+   "url": "",
+   "kid": false,
+   "detail_done": true
+  },
+  {
    "id": "culture-404498",
    "src": "culture",
    "kind": "공연",
@@ -244,6 +261,23 @@
    "url": "https://booking.naver.com/booking/12/bizes/1196262",
    "kid": true,
    "price": "전석 35,000원",
+   "detail_done": true
+  },
+  {
+   "id": "tour-4179229",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "거제 K-푸드로드 92데이 - 삶겹로드",
+   "start": "2026-12-23",
+   "end": "2026-12-28",
+   "place": "",
+   "addr": "경상남도 거제시 옥포로6길 16 (옥포동) 옥포 삼겹살 거리",
+   "sido": "경남",
+   "sigungu": "거제시",
+   "tel": "0507-1312-9577",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/75/4288675_image2_1.jpg",
+   "url": "https://litt.ly/salmgyeoproad",
+   "kid": false,
    "detail_done": true
   },
   {
@@ -1006,6 +1040,25 @@
    "detail_done": true
   },
   {
+   "id": "culture-412705",
+   "src": "culture",
+   "kind": "공연",
+   "genre": "뮤지컬/오페라",
+   "title": "[인천] 어린이 캣츠",
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "place": "검단복지회관 공연장(대강당)",
+   "addr": "인천광역시 검단구 완정로92번길 18 검단복지회관",
+   "sido": "인천",
+   "sigungu": "검단구",
+   "tel": "02-712-7080",
+   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_202612082117956128.gif",
+   "url": "https://nol.yanolja.com/ticket/products/26016919",
+   "kid": true,
+   "price": "전석 25,000원",
+   "detail_done": true
+  },
+  {
    "id": "tour-2433596",
    "src": "tour",
    "kind": "축제·행사",
@@ -1020,25 +1073,6 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/76/4029576_image2_1.jpg",
    "url": "https://www.kh.or.kr/",
    "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "culture-412496",
-   "src": "culture",
-   "kind": "공연",
-   "genre": "뮤지컬/오페라",
-   "title": "[완도] 가족뮤지컬 백설공주",
-   "start": "2026-12-22",
-   "end": "2026-12-22",
-   "place": "완도문화예술의전당",
-   "addr": "전남광주통합특별시 완도군 완도읍 개포로159번길 55 완도문화예술의전당",
-   "sido": "전남광주",
-   "sigungu": "완도군",
-   "tel": "061-550-5472",
-   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026120721171624718.jpg",
-   "url": "https://www.ticketlink.co.kr/product/67491",
-   "kid": true,
-   "price": "전석 10,000원",
    "detail_done": true
   },
   {
@@ -1106,6 +1140,23 @@
    "tel": "061-659-4743",
    "img": "https://tong.visitkorea.or.kr/cms/resource/34/4278334_image2_1.jpg",
    "url": "http://www.yeosu.go.kr/tour",
+   "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "tour-4001518",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "무안겨울숭어축제",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "place": "",
+   "addr": "전남광주통합특별시 무안군 해제면 해제중앙로 13 해제면 양간다리 수산시장 일원",
+   "sido": "전남광주",
+   "sigungu": "무안군",
+   "tel": "061-450-5473",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/51/4288951_image2_1.jpg",
+   "url": "https://tour.muan.go.kr/tour/festival/mullet/intro",
    "kid": false,
    "detail_done": true
   },
@@ -1227,6 +1278,23 @@
    "tel": "043-745-8922",
    "img": "https://tong.visitkorea.or.kr/cms/resource/43/4039543_image2_1.JPG",
    "url": "",
+   "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "tour-3482014",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "제천빨간오뎅축제",
+   "start": "2026-12-23",
+   "end": "2027-01-30",
+   "place": "",
+   "addr": "충북 제천시 명동 68-5번지 제천예술의전당 부설주차장",
+   "sido": "충북",
+   "sigungu": "제천시",
+   "tel": "043-647-2121",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/36/4288036_image2_1.jpg",
+   "url": "https://www.jecheon.go.kr/",
    "kid": false,
    "detail_done": true
   }

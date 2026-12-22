@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22T08:50:58+09:00",
+ "fetched_at": "2026-12-23T08:50:43+09:00",
  "source": "한국관광공사 국문 관광정보 서비스",
  "items": [
   {
@@ -77,7 +77,7 @@
    "sido": "강원",
    "sigungu": "강릉시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/31/3577531_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/12/4139312_image2_1.jpg"
   },
   {
    "id": "place-3100746",
@@ -88,7 +88,7 @@
    "sido": "강원",
    "sigungu": "강릉시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/98/3100598_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/19/4139319_image2_1.jpeg"
   },
   {
    "id": "place-2551386",
@@ -110,7 +110,7 @@
    "sido": "강원",
    "sigungu": "강릉시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/51/3527851_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/10/4134410_image2_1.jpg"
   },
   {
    "id": "place-2592013",
@@ -561,7 +561,7 @@
    "sido": "강원",
    "sigungu": "양구군",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/72/3547572_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/72/4183372_image2_1.jpg"
   },
   {
    "id": "place-800067",
@@ -3608,7 +3608,7 @@
    "sido": "경기",
    "sigungu": "시흥시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/11/3304111_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/70/4137970_image2_1.jpg"
   },
   {
    "id": "place-3569581",
@@ -3619,7 +3619,7 @@
    "sido": "경기",
    "sigungu": "시흥시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/60/3569560_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/47/4134347_image2_1.jpg"
   },
   {
    "id": "place-2648242",
@@ -4356,7 +4356,7 @@
    "sido": "경기",
    "sigungu": "여주시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/84/2765684_image2_1.jpeg"
   },
   {
    "id": "place-130965",
@@ -5096,6 +5096,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/89/3514189_image2_1.jpg"
   },
   {
+   "id": "place-4276226",
+   "title": "룰루목장",
+   "cat": "nature",
+   "type": "관광지",
+   "addr": "경기도 파주시 검산로173번길 30-26 (검산동)",
+   "sido": "경기",
+   "sigungu": "파주시",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-988016",
    "title": "모산목장",
    "cat": "nature",
@@ -5184,6 +5195,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/99/3336999_image2_1.jpg"
   },
   {
+   "id": "place-4276234",
+   "title": "어린이토이박물관",
+   "cat": "play",
+   "type": "관광지",
+   "addr": "경기도 파주시 탄현면 헤이리마을길 93-127",
+   "sido": "경기",
+   "sigungu": "파주시",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-2357562",
    "title": "열화당책박물관",
    "cat": "museum",
@@ -5237,6 +5259,17 @@
    "sigungu": "파주시",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/75/3540675_image2_1.jpg"
+  },
+  {
+   "id": "place-4275615",
+   "title": "키즈루덴스박물관(Kids Ludens Museum)",
+   "cat": "play",
+   "type": "관광지",
+   "addr": "경기도 파주시 탄현면 헤이리마을길 82-150",
+   "sido": "경기",
+   "sigungu": "파주시",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-2569503",
@@ -5347,6 +5380,17 @@
    "sigungu": "파주시",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/33/3527733_image2_1.jpg"
+  },
+  {
+   "id": "place-4275616",
+   "title": "헤이리도자기체험학교",
+   "cat": "make",
+   "type": "관광지",
+   "addr": "경기도 파주시 탄현면 헤이리마을길 93-75",
+   "sido": "경기",
+   "sigungu": "파주시",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-4041453",
@@ -6490,7 +6534,7 @@
    "sido": "경남",
    "sigungu": "남해군",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/93/2484893_image2_1.jpg"
   },
   {
    "id": "place-2536599",
@@ -6721,7 +6765,7 @@
    "sido": "경남",
    "sigungu": "밀양시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/09/3516409_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/72/4137872_image2_1.jpg"
   },
   {
    "id": "place-2689327",
@@ -6743,7 +6787,7 @@
    "sido": "경남",
    "sigungu": "밀양시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/85/4002785_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/82/4137882_image2_1.jpg"
   },
   {
    "id": "place-2653092",
@@ -11396,7 +11440,7 @@
    "sido": "서울",
    "sigungu": "강남구",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/48/3080848_image2_1.JPG"
   },
   {
    "id": "place-753941",
@@ -12125,6 +12169,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/07/4089107_image2_1.jpg"
   },
   {
+   "id": "place-4276145",
+   "title": "홍익대학교 현대미술관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "서울특별시 마포구 와우산로 94 (상수동)",
+   "sido": "서울",
+   "sigungu": "마포구",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-130448",
    "title": "서대문자연사박물관",
    "cat": "museum",
@@ -12716,7 +12771,7 @@
    "sido": "서울",
    "sigungu": "용산구",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/52/3505552_image2_1.jpg"
   },
   {
    "id": "place-3080721",
@@ -14080,7 +14135,7 @@
    "sido": "울산",
    "sigungu": "울주군",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/53/3588353_image2_1.jpg"
   },
   {
    "id": "place-128192",
@@ -17842,7 +17897,7 @@
    "sido": "전북",
    "sigungu": "익산시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/38/3564238_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/28/4173828_image2_1.jpg"
   },
   {
    "id": "place-2778914",
@@ -18183,7 +18238,7 @@
    "sido": "전북",
    "sigungu": "정읍시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/34/2740834_image2_1.png"
   },
   {
    "id": "place-3403800",
@@ -18714,6 +18769,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/83/3548483_image2_1.jpg"
   },
   {
+   "id": "place-4258210",
+   "title": "제주한란전시관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "제주특별자치도 서귀포시 돈내코로67번길 19 (상효동)",
+   "sido": "제주",
+   "sigungu": "서귀포시",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-2661407",
    "title": "제주항공우주박물관",
    "cat": "museum",
@@ -18844,6 +18910,17 @@
    "sigungu": "제주시",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/93/4057893_image2_1.jpg"
+  },
+  {
+   "id": "place-4258212",
+   "title": "곶자왈생태체험관",
+   "cat": "nature",
+   "type": "관광지",
+   "addr": "제주특별자치도 제주시 조천읍 남조로 2023",
+   "sido": "제주",
+   "sigungu": "제주시",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-129073",
@@ -19573,14 +19650,14 @@
   },
   {
    "id": "place-2750932",
-   "title": "군헌갯벌체험장",
+   "title": "군헌갯벌체험학습장",
    "cat": "make",
    "type": "관광지",
-   "addr": "충청남도 보령시 해안로 607-5",
+   "addr": "충청남도 보령시 해안로 607-5 (신흑동)",
    "sido": "충남",
    "sigungu": "보령시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/64/2751164_image2_1.jpg"
   },
   {
    "id": "place-2661533",
@@ -19976,7 +20053,7 @@
    "sido": "충남",
    "sigungu": "예산군",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/26/3492526_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/10/4137910_image2_1.jpg"
   },
   {
    "id": "place-2709683",
