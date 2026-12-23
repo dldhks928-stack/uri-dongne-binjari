@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-23T08:50:43+09:00",
+ "fetched_at": "2026-12-24T08:50:40+09:00",
  "source": "한국관광공사 국문 관광정보 서비스",
  "items": [
   {
@@ -1848,7 +1848,7 @@
    "sido": "강원",
    "sigungu": "홍천군",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/31/2598431_image2_1.bmp"
   },
   {
    "id": "place-2774013",
@@ -3974,6 +3974,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/96/4090496_image2_1.jpg"
   },
   {
+   "id": "place-4258195",
+   "title": "생태예술공원무장애나눔길",
+   "cat": "nature",
+   "type": "관광지",
+   "addr": "경기도 안양시 만안구 석수동 산24-24",
+   "sido": "경기",
+   "sigungu": "안양시",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-3008259",
    "title": "안양박물관",
    "cat": "museum",
@@ -4348,6 +4359,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/94/4142094_image2_1.jpg"
   },
   {
+   "id": "place-4258198",
+   "title": "여주도자문화센터 도자체험장",
+   "cat": "make",
+   "type": "관광지",
+   "addr": "경기도 여주시 신륵사길 7-1 (천송동)",
+   "sido": "경기",
+   "sigungu": "여주시",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-2766513",
    "title": "여주미술관",
    "cat": "museum",
@@ -4533,6 +4555,17 @@
    "sigungu": "오산시",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/47/2753447_image2_1.jpeg"
+  },
+  {
+   "id": "place-4268520",
+   "title": "온마을목공체험장",
+   "cat": "make",
+   "type": "관광지",
+   "addr": "경기도 오산시 오산천로 52 (오산동)",
+   "sido": "경기",
+   "sigungu": "오산시",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-2782072",
@@ -5622,6 +5655,17 @@
    "sigungu": "화성시",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/37/3540137_image2_1.jpg"
+  },
+  {
+   "id": "place-4268527",
+   "title": "봉담2생태체육공원",
+   "cat": "nature",
+   "type": "관광지",
+   "addr": "경기도 화성시 효행구 봉담읍 상리1길 87",
+   "sido": "경기",
+   "sigungu": "화성시",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-3017378",
@@ -6721,7 +6765,7 @@
    "sido": "경남",
    "sigungu": "밀양시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/84/3514984_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/89/4138889_image2_1.jpg"
   },
   {
    "id": "place-4103338",
@@ -7316,6 +7360,17 @@
    "sigungu": "진주시",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/93/3051993_image2_1.JPG"
+  },
+  {
+   "id": "place-4268533",
+   "title": "진주가진리새발자국과공룡발자국 화석산지",
+   "cat": "nature",
+   "type": "관광지",
+   "addr": "경상남도 진주시 진성면 진의로 178-35",
+   "sido": "경남",
+   "sigungu": "진주시",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-3429810",
@@ -7920,7 +7975,7 @@
    "sido": "경남",
    "sigungu": "함양군",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/30/2997130_image2_1.JPG"
   },
   {
    "id": "place-2789680",
@@ -8693,6 +8748,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/75/3340975_image2_1.JPG"
   },
   {
+   "id": "place-4180264",
+   "title": "충재박물관",
+   "cat": "museum",
+   "type": "문화시설",
+   "addr": "경상북도 봉화군 봉화읍 충재길 60",
+   "sido": "경북",
+   "sigungu": "봉화군",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-130669",
    "title": "상주 자전거박물관",
    "cat": "museum",
@@ -9138,6 +9204,17 @@
    "cat": "nature",
    "type": "관광지",
    "addr": "경상북도 영양군 수비면 반딧불이로 129",
+   "sido": "경북",
+   "sigungu": "영양군",
+   "tel": "",
+   "img": ""
+  },
+  {
+   "id": "place-4268546",
+   "title": "영양산촌생활박물관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "경상북도 영양군 입암면 영양로 963",
    "sido": "경북",
    "sigungu": "영양군",
    "tel": "",
@@ -10902,6 +10979,17 @@
    "sigungu": "기장군",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/78/3507478_image2_1.jpg"
+  },
+  {
+   "id": "place-4276141",
+   "title": "새마을어린이공원",
+   "cat": "play",
+   "type": "관광지",
+   "addr": "부산광역시 기장군 기장읍 차성동로 88-8",
+   "sido": "부산",
+   "sigungu": "기장군",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-4171749",
@@ -13079,7 +13167,7 @@
    "sido": "서울",
    "sigungu": "종로구",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/91/3082991_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/85/4184985_image2_1.jpg"
   },
   {
    "id": "place-130365",
@@ -13255,7 +13343,7 @@
    "sido": "서울",
    "sigungu": "종로구",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/87/2661487_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/58/4184958_image2_1.jpg"
   },
   {
    "id": "place-2678273",
@@ -14072,6 +14160,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/38/3538038_image2_1.jpg"
   },
   {
+   "id": "place-4234147",
+   "title": "울산금곡체험휴양마을",
+   "cat": "make",
+   "type": "관광지",
+   "addr": "울산광역시 울주군 삼동면 금곡길 43",
+   "sido": "울산",
+   "sigungu": "울주군",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-1284446",
    "title": "울산대곡박물관",
    "cat": "museum",
@@ -14534,6 +14633,28 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/23/3001323_image2_1.jpg"
   },
   {
+   "id": "place-130441",
+   "title": "국제성서박물관",
+   "cat": "museum",
+   "type": "문화시설",
+   "addr": "인천광역시 미추홀구 경인로349번길 16",
+   "sido": "인천",
+   "sigungu": "미추홀구",
+   "tel": "",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/60/2363060_image2_1.jpg"
+  },
+  {
+   "id": "place-4234125",
+   "title": "독정이마을박물관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "인천광역시 미추홀구 인주대로 198 (용현동)",
+   "sido": "인천",
+   "sigungu": "미추홀구",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-2551435",
    "title": "범패민속문화박물관",
    "cat": "museum",
@@ -14556,6 +14677,28 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/72/3490572_image2_1.jpg"
   },
   {
+   "id": "place-4234126",
+   "title": "쑥골마을박물관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "인천광역시 미추홀구 장고개로 29-1 (도화동)",
+   "sido": "인천",
+   "sigungu": "미추홀구",
+   "tel": "",
+   "img": ""
+  },
+  {
+   "id": "place-4258221",
+   "title": "염전골마을박물관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "인천광역시 미추홀구 석정로461번길 21 (주안동)",
+   "sido": "인천",
+   "sigungu": "미추홀구",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-130950",
    "title": "인천어린이박물관",
    "cat": "play",
@@ -14576,6 +14719,17 @@
    "sigungu": "미추홀구",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/02/3393302_image2_1.JPG"
+  },
+  {
+   "id": "place-4234127",
+   "title": "토지금고마을박물관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "인천광역시 미추홀구 낙섬중로 129 (용현동, 엘에이치미추홀3단지)",
+   "sido": "인천",
+   "sigungu": "미추홀구",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-1619098",
@@ -14765,6 +14919,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/56/3047256_image2_1.jpg"
   },
   {
+   "id": "place-4170093",
+   "title": "포내 어촌체험마을",
+   "cat": "make",
+   "type": "관광지",
+   "addr": "인천 영종구 무의동 산260-10",
+   "sido": "인천",
+   "sigungu": "영종구",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-4067990",
    "title": "대이작도해양생태관",
    "cat": "nature",
@@ -14820,6 +14985,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/55/3532255_image2_1.jpg"
   },
   {
+   "id": "place-4234106",
+   "title": "꿈엔뜰키즈랜드",
+   "cat": "play",
+   "type": "관광지",
+   "addr": "인천광역시 제물포구 솔빛로 82 (송림동)",
+   "sido": "인천",
+   "sigungu": "제물포구",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-3061207",
    "title": "동구 어린이 교통공원",
    "cat": "play",
@@ -14840,6 +15016,17 @@
    "sigungu": "제물포구",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/62/3411562_image2_1.JPG"
+  },
+  {
+   "id": "place-4268512",
+   "title": "와일드벅스 곤충탐험대",
+   "cat": "nature",
+   "type": "관광지",
+   "addr": "인천광역시 제물포구 월미로 222 (북성동1가)",
+   "sido": "인천",
+   "sigungu": "제물포구",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-4085736",
@@ -14873,6 +15060,17 @@
    "sigungu": "제물포구",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/66/4056166_image2_1.jpg"
+  },
+  {
+   "id": "place-4234111",
+   "title": "인천근대박물관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "인천광역시 제물포구 차이나타운로55번길 16 (선린동)",
+   "sido": "인천",
+   "sigungu": "제물포구",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-130719",
@@ -15352,11 +15550,11 @@
    "title": "금성산생태숲",
    "cat": "nature",
    "type": "관광지",
-   "addr": "전남광주통합특별시 나주시 노안면 금안2길 207-161",
+   "addr": "전남광주통합특별시 나주시 노안면 금안리 370-1",
    "sido": "전남광주",
    "sigungu": "나주시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/51/4184251_image2_1.jpg"
   },
   {
    "id": "place-2765253",
@@ -15381,6 +15579,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/64/4103964_image2_1.jpg"
   },
   {
+   "id": "place-4276152",
+   "title": "나주복암리고분전시관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "전남광주통합특별시 나주시 다시면 백호로 287",
+   "sido": "전남광주",
+   "sigungu": "나주시",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-4058274",
    "title": "남도의병역사박물관",
    "cat": "museum",
@@ -15397,6 +15606,28 @@
    "cat": "museum",
    "type": "문화시설",
    "addr": "전남광주통합특별시 나주시 동신대길 67 (대호동)",
+   "sido": "전남광주",
+   "sigungu": "나주시",
+   "tel": "",
+   "img": ""
+  },
+  {
+   "id": "place-4276153",
+   "title": "배꽃향기 유아숲체험원",
+   "cat": "make",
+   "type": "관광지",
+   "addr": "전남광주통합특별시 나주시 남평읍 풍림리 산50-1",
+   "sido": "전남광주",
+   "sigungu": "나주시",
+   "tel": "",
+   "img": ""
+  },
+  {
+   "id": "place-4234142",
+   "title": "우습제 생태공원",
+   "cat": "nature",
+   "type": "관광지",
+   "addr": "전남광주통합특별시 나주시 공산면 동촌리 943-1",
    "sido": "전남광주",
    "sigungu": "나주시",
    "tel": "",
@@ -16019,6 +16250,17 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/27/3441627_image2_1.jpg"
   },
   {
+   "id": "place-4168153",
+   "title": "전남광주통합특별시 빛고을국민안전체험관",
+   "cat": "make",
+   "type": "관광지",
+   "addr": "전남광주통합특별시 북구 능안로30번길 3 (오치동)",
+   "sido": "전남광주",
+   "sigungu": "북구",
+   "tel": "",
+   "img": ""
+  },
+  {
    "id": "place-3403317",
    "title": "전남대학교 박물관",
    "cat": "museum",
@@ -16061,6 +16303,17 @@
    "sigungu": "순천시",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/33/4058133_image2_1.jpg"
+  },
+  {
+   "id": "place-128863",
+   "title": "송광사 산사체험",
+   "cat": "make",
+   "type": "관광지",
+   "addr": "전남광주통합특별시 순천시 송광면 송광사안길 100",
+   "sido": "전남광주",
+   "sigungu": "순천시",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-3062513",
@@ -17073,6 +17326,17 @@
    "sigungu": "화순군",
    "tel": "",
    "img": "https://tong.visitkorea.or.kr/cms/resource/95/3090695_image2_1.jpg"
+  },
+  {
+   "id": "place-4234118",
+   "title": "다산미술관",
+   "cat": "museum",
+   "type": "관광지",
+   "addr": "전남광주통합특별시 화순군 사평면 다공길 25",
+   "sido": "전남광주",
+   "sigungu": "화순군",
+   "tel": "",
+   "img": ""
   },
   {
    "id": "place-3077160",
