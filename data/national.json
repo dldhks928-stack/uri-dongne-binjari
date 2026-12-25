@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-24T16:50:58+09:00",
+ "fetched_at": "2026-12-25T13:58:58+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
   {
@@ -315,6 +315,40 @@
    "detail_done": true
   },
   {
+   "id": "tour-1506389",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "감악산 해맞이 행사",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "place": "",
+   "addr": "경상남도 거창군 신원면 덕산리 산57 감악산 정상",
+   "sido": "경남",
+   "sigungu": "거창군",
+   "tel": "055-940-3420",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/17/3589017_image2_1.jpg",
+   "url": "",
+   "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "tour-909135",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "장승포 신년해맞이 행사",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "place": "",
+   "addr": "경상남도 거제시 신부로4길 40 (장승포동) 총명사 인근 몽돌개",
+   "sido": "경남",
+   "sigungu": "거제시",
+   "tel": "055-639-6751",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/85/4290185_image2_1.jpg",
+   "url": "https://tour.geoje.go.kr",
+   "kid": false,
+   "detail_done": true
+  },
+  {
    "id": "tour-4278637",
    "src": "tour",
    "kind": "축제·행사",
@@ -362,23 +396,6 @@
    "tel": "054-537-7529",
    "img": "https://tong.visitkorea.or.kr/cms/resource/61/4184161_image2_1.jpg",
    "url": "",
-   "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "tour-3075387",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "영양꽁꽁겨울축제",
-   "start": "2027-01-08",
-   "end": "2027-01-24",
-   "place": "",
-   "addr": "경상북도 영양군 영양읍 현리 670번지 현리 빙상장일원",
-   "sido": "경북",
-   "sigungu": "영양군",
-   "tel": "054-680-6450~6453",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/74/4287974_image2_1.jpeg",
-   "url": "http://yywinter.kr/",
    "kid": false,
    "detail_done": true
   },
@@ -464,6 +481,23 @@
    "tel": "051-610-6518",
    "img": "https://tong.visitkorea.or.kr/cms/resource/97/4163097_image2_1.jpg",
    "url": "https://www.gwangallimdrone.co.kr/",
+   "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "tour-2702333",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "카운트다운 부산",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "place": "",
+   "addr": "부산광역시 수영구 광안해변로 219 (광안동) 광안리해수욕장 일원",
+   "sido": "부산",
+   "sigungu": "수영구",
+   "tel": "051-987-1924",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/90/4184190_image2_1.png",
+   "url": "https://www.countdownbusan.co.kr/",
    "kid": false,
    "detail_done": true
   },
