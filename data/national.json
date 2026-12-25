@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T16:50:38+09:00",
+ "fetched_at": "2026-12-26T08:51:10+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
   {
@@ -139,25 +139,6 @@
    "detail_done": true
   },
   {
-   "id": "culture-410693",
-   "src": "culture",
-   "kind": "공연",
-   "genre": "기타",
-   "title": "[시흥] 어린이 서커스 매직쇼",
-   "start": "2026-12-25",
-   "end": "2026-12-25",
-   "place": "시흥ABC행복학습센터 ABC홀",
-   "addr": "경기도 시흥시 소래산길 11 ABC홀",
-   "sido": "경기",
-   "sigungu": "시흥시",
-   "tel": "070-4700-9095",
-   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026120321264324617.gif",
-   "url": "https://nol.yanolja.com/ticket/products/26015581",
-   "kid": true,
-   "price": "전석 30,000원",
-   "detail_done": true
-  },
-  {
    "id": "tour-3488421",
    "src": "tour",
    "kind": "축제·행사",
@@ -258,23 +239,6 @@
    "tel": "031-775-5205",
    "img": "https://tong.visitkorea.or.kr/cms/resource/82/4164382_image2_1.JPG",
    "url": "https://soomyland.com/main/main.php",
-   "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "tour-2640223",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "「거제, 크리스마스의 기적」메러디스 빅토리호 입항식 행사",
-   "start": "2026-12-25",
-   "end": "2026-12-25",
-   "place": "",
-   "addr": "경상남도 거제시 장승포동 685-3 흥남철수기념공원&장승포항 수변공원",
-   "sido": "경남",
-   "sigungu": "거제시",
-   "tel": "055-639-8193",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/25/4288625_image2_1.jpg",
-   "url": "",
    "kid": false,
    "detail_done": true
   },
@@ -430,23 +394,6 @@
    "tel": "042-580-1827",
    "img": "https://tong.visitkorea.or.kr/cms/resource/49/4169049_image2_1.jpg",
    "url": "https://www.djmmrun.co.kr/",
-   "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "tour-3437916",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "크리스마스 빌리지 부산 2026",
-   "start": "2026-11-26",
-   "end": "2026-12-25",
-   "place": "",
-   "addr": "부산광역시 해운대구 수영강변대로 120 (우동)",
-   "sido": "부산",
-   "sigungu": "해운대구",
-   "tel": "070-4680-1718",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/49/4130849_image2_1.png",
-   "url": "https://marketchango.com",
    "kid": false,
    "detail_done": true
   },
@@ -1208,23 +1155,6 @@
    "tel": "061-450-5473",
    "img": "https://tong.visitkorea.or.kr/cms/resource/51/4288951_image2_1.jpg",
    "url": "https://tour.muan.go.kr/tour/festival/mullet/intro",
-   "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "tour-4178087",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "제3회 익산 크리스마스 마켓",
-   "start": "2026-12-18",
-   "end": "2026-12-25",
-   "place": "",
-   "addr": "전북특별자치도 익산시 중앙로 12-151 (중앙동2가)",
-   "sido": "전북",
-   "sigungu": "익산시",
-   "tel": "063-853-6783",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/91/4178091_image2_1.png",
-   "url": "https://www.instagram.com/culturecity_iksan",
    "kid": false,
    "detail_done": true
   },
