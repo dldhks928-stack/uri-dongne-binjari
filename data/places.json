@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T08:51:07+09:00",
+ "fetched_at": "2026-12-29T08:51:34+09:00",
  "source": "한국관광공사 국문 관광정보 서비스",
  "items": [
   {
@@ -4748,11 +4748,11 @@
    "title": "용인시기후변화체험교육센터",
    "cat": "make",
    "type": "문화시설",
-   "addr": "경기도 용인시 처인구 동부로162번길 14",
+   "addr": "경기도 용인시 처인구 동부로162번길 14-1 (남동)",
    "sido": "경기",
    "sigungu": "용인시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/79/2773979_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/33/4290133_image2_1.jpg"
   },
   {
    "id": "place-2734982",
@@ -6303,7 +6303,7 @@
    "sido": "경남",
    "sigungu": "고성군",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/46/2729246_image2_1.jpg"
   },
   {
    "id": "place-804318",
@@ -8455,11 +8455,11 @@
    "title": "검성지 생태공원",
    "cat": "nature",
    "type": "관광지",
-   "addr": "경상북도 구미시 황상동",
+   "addr": "경상북도 구미시 황상동 135-4",
    "sido": "경북",
    "sigungu": "구미시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/08/3032808_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/12/4289412_image2_1.jpg"
   },
   {
    "id": "place-2736727",
@@ -8503,7 +8503,7 @@
    "sido": "경북",
    "sigungu": "구미시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/26/4289326_image2_1.jpg"
   },
   {
    "id": "place-2782890",

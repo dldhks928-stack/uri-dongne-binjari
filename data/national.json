@@ -1,24 +1,7 @@
 {
- "fetched_at": "2026-12-28T16:50:46+09:00",
+ "fetched_at": "2026-12-29T08:51:34+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
-  {
-   "id": "tour-674023",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "정미년 해맞이 행사 with 주문진 도깨비 불꽃 축제",
-   "start": "2026-12-31",
-   "end": "2027-01-01",
-   "place": "",
-   "addr": "강원특별자치도 강릉시 경포로 515 (안현동) 주문진 도깨비 방파제, 경포해변, 정동진 모래시계공원",
-   "sido": "강원",
-   "sigungu": "강릉시",
-   "tel": "033-640-5130",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/77/4175077_image2_1.jpg",
-   "url": "https://visitgangneung.net/pub/gnfestival/",
-   "kid": false,
-   "detail_done": true
-  },
   {
    "id": "tour-1769697",
    "src": "tour",
@@ -169,23 +152,6 @@
    "tel": "031-775-5205",
    "img": "https://tong.visitkorea.or.kr/cms/resource/82/4164382_image2_1.JPG",
    "url": "https://soomyland.com/main/main.php",
-   "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "tour-4179229",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "거제 K-푸드로드 92데이 - 삶겹로드",
-   "start": "2026-12-23",
-   "end": "2026-12-28",
-   "place": "",
-   "addr": "경상남도 거제시 옥포로6길 16 (옥포동) 옥포 삼겹살 거리",
-   "sido": "경남",
-   "sigungu": "거제시",
-   "tel": "0507-1312-9577",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/75/4288675_image2_1.jpg",
-   "url": "https://litt.ly/salmgyeoproad",
    "kid": false,
    "detail_done": true
   },
@@ -907,23 +873,6 @@
    "tel": "061-450-5473",
    "img": "https://tong.visitkorea.or.kr/cms/resource/51/4288951_image2_1.jpg",
    "url": "https://tour.muan.go.kr/tour/festival/mullet/intro",
-   "kid": false,
-   "detail_done": true
-  },
-  {
-   "id": "tour-2642299",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "전주제야축제",
-   "start": "2026-12-31",
-   "end": "2027-01-01",
-   "place": "",
-   "addr": "전북특별자치도 전주시 완산구 노송광장로 10 (서노송동) 전주시청 앞 노송광장",
-   "sido": "전북",
-   "sigungu": "전주시",
-   "tel": "063-281-2682",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/16/4257416_image2_1.jpg",
-   "url": "http://www.jeonju.go.kr",
    "kid": false,
    "detail_done": true
   },
