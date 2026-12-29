@@ -1,7 +1,24 @@
 {
- "fetched_at": "2026-12-29T16:50:49+09:00",
+ "fetched_at": "2026-12-30T08:54:12+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
+  {
+   "id": "tour-674023",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "정미년 해맞이 행사 with 주문진 도깨비 불꽃 축제",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "place": "",
+   "addr": "강원특별자치도 강릉시 경포로 515 (안현동) 주문진 도깨비 방파제, 경포해변, 정동진 모래시계공원",
+   "sido": "강원",
+   "sigungu": "강릉시",
+   "tel": "033-640-5130",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/77/4175077_image2_1.jpg",
+   "url": "https://visitgangneung.net/pub/gnfestival/",
+   "kid": false,
+   "detail_done": true
+  },
   {
    "id": "tour-1769697",
    "src": "tour",
@@ -102,6 +119,25 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/81/3566581_image2_1.jpg",
    "url": "https://www.pajucf.or.kr/business/02_3_view.php?no=182&page=1",
    "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "culture-411346",
+   "src": "culture",
+   "kind": "공연",
+   "genre": "기타",
+   "title": "[양주] 어린이서커스",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "place": "경기섬유종합지원센터 대강당",
+   "addr": "경기도 양주시 평화로 1215 경기섬유종합지원센터",
+   "sido": "경기",
+   "sigungu": "양주시",
+   "tel": "티켓링크 1588-7890",
+   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026120321202921201.jpg",
+   "url": "https://www.ticketlink.co.kr/product/67187",
+   "kid": true,
+   "price": "현장판매 40,000원, 사전예약 10,000원",
    "detail_done": true
   },
   {
@@ -845,23 +881,6 @@
    "detail_done": true
   },
   {
-   "id": "tour-3444186",
-   "src": "tour",
-   "kind": "축제·행사",
-   "title": "스마일 완도 희망 해맞이 행사",
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "place": "",
-   "addr": "전남광주통합특별시 완도군 신지면 명사십리길 85-207 완토리니",
-   "sido": "전남광주",
-   "sigungu": "완도군",
-   "tel": "061-550-5433",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/37/4289537_image2_1.jpeg",
-   "url": "https://www.wando.go.kr/",
-   "kid": false,
-   "detail_done": true
-  },
-  {
    "id": "tour-661446",
    "src": "tour",
    "kind": "축제·행사",
@@ -879,6 +898,25 @@
    "detail_done": true
   },
   {
+   "id": "culture-410990",
+   "src": "culture",
+   "kind": "공연",
+   "genre": "기타",
+   "title": "[여수] 어린이 마술쇼 자미의 마법구슬",
+   "start": "2026-11-21",
+   "end": "2027-01-03",
+   "place": "상상플레이스 여순광점(여수 웅천 트리마제벨마레 2305호)",
+   "addr": "전남광주통합특별시 여수시 웅천로 83 2층 2303호, 2304호, 2305호, 2306호",
+   "sido": "전남광주",
+   "sigungu": "여수시",
+   "tel": "061-683-9498",
+   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_202612032120572702.png",
+   "url": "https://booking.naver.com/booking/12/bizes/1771906",
+   "kid": true,
+   "price": "전석 15,000원",
+   "detail_done": true
+  },
+  {
    "id": "tour-4001518",
    "src": "tour",
    "kind": "축제·행사",
@@ -892,6 +930,23 @@
    "tel": "061-450-5473",
    "img": "https://tong.visitkorea.or.kr/cms/resource/51/4288951_image2_1.jpg",
    "url": "https://tour.muan.go.kr/tour/festival/mullet/intro",
+   "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "tour-2642299",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "전주제야축제",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "place": "",
+   "addr": "전북특별자치도 전주시 완산구 노송광장로 10 (서노송동) 전주시청 앞 노송광장",
+   "sido": "전북",
+   "sigungu": "전주시",
+   "tel": "063-281-2682",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/16/4257416_image2_1.jpg",
+   "url": "http://www.jeonju.go.kr",
    "kid": false,
    "detail_done": true
   },
