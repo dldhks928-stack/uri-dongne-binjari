@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T12:51:02+09:00",
+ "fetched_at": "2026-12-29T16:50:49+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
   {
@@ -306,6 +306,25 @@
    "img": "https://tong.visitkorea.or.kr/cms/resource/90/4184190_image2_1.png",
    "url": "https://www.countdownbusan.co.kr/",
    "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "culture-410956",
+   "src": "culture",
+   "kind": "공연",
+   "genre": "뮤지컬/오페라",
+   "title": "[부산] 겨울왕국 어린이 뮤지컬 렛잇고",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "place": "부산시민회관 소극장",
+   "addr": "부산광역시 동구 자성로133번길 16 부산시민회관",
+   "sido": "부산",
+   "sigungu": "동구",
+   "tel": "02-555-0822~3",
+   "img": "https://www.culture.go.kr/upload/rdf/26/12/rdf_202612032127272346.png",
+   "url": "https://www.ticketlink.co.kr/product/66525",
+   "kid": true,
+   "price": "R석 40,000원",
    "detail_done": true
   },
   {
