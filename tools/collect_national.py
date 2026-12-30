@@ -108,6 +108,8 @@ def split_addr(addr: str, region_code: str = "") -> Tuple[str, str]:
             UNMAPPED[parts[0]] = UNMAPPED.get(parts[0], 0) + 1
         sido = REGION_CODES.get(str(region_code or "")[:2], "")
     sigungu = parts[1] if sido and len(parts) > 1 and sido != "세종" else ""
+    # 원자료 주소 오타 정리: "해운대구광역시" → "해운대구"
+    sigungu = re.sub(r"(?<=[구군])(광역시|특별시)$", "", sigungu)
     return sido, sigungu
 
 

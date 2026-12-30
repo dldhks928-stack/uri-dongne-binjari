@@ -109,6 +109,7 @@ def main() -> int:
     today = day.isoformat()
     items = json.loads((ROOT / "data" / "seoul_programs.json").read_text(encoding="utf-8")).get("items", [])
     events = bp.live_events(list(bp.load_optional(ROOT / "data" / "national.json").get("items", [])))
+    open_now = [r for r in events if r.get("start", "") <= today]  # "지금 열리는" 제목에는 이미 시작한 행사만
     places = [r for r in bp.load_optional(ROOT / "data" / "places.json").get("items", []) if r.get("sido") in bp.SIDO_SLUGS]
     used = recent_ids(log, day)
     week = day.isocalendar()[1]
@@ -142,7 +143,7 @@ def main() -> int:
             head = "오늘의 한 곳"
         else:
             detail = f"{pick.get('kind')} · {bp.period_text(pick['start'], pick['end'])}"
-            head = "지금 열리는 곳"
+            head = "지금 열리는 곳" if pick["start"] <= today else "곧 열리는 곳"
         text = (f"{head} · {where}\n\n{pick['title']}\n{detail}\n\n"
                 f"{pick['sido']}에서 아이랑 갈 곳 더 보기\n{SITE}/{slug}/")
         plan = {"date": today, "slot": slot, "ids": [pick["id"]], "card": None,
@@ -168,7 +169,7 @@ def main() -> int:
             kicker, title, rows = f"{sat.month}월 {sat.day}일~{sun.day}일 · 전국", "이번 주말<br>아이랑 갈 곳", fresh(event_rows(pool))
             foot = "일정은 바뀔 수 있어요<br>가기 전 주최 측 안내를 확인하세요"
         elif weekday == 4:
-            kicker, title, rows = f"{week_label(day)} · 전국", "지금 열리는<br>축제·공연", fresh(event_rows(events))
+            kicker, title, rows = f"{week_label(day)} · 전국", "지금 열리는<br>축제·공연", fresh(event_rows(open_now))
             foot = "일정은 바뀔 수 있어요<br>가기 전 주최 측 안내를 확인하세요"
         elif weekday == 5:
             sido = SIDO_ROTATION[(week + 5) % len(SIDO_ROTATION)]
@@ -180,7 +181,7 @@ def main() -> int:
             kicker, title, rows = f"{week_label(day)} · 서울", "곧 접수가<br>열리는 체험", fresh(pool)
             foot, link = "서울시 예약 자료 기준<br>접수 시작 시각은 공식 예약처에서 확인하세요", SITE + "/seoul/"
         if len(rows) < 3:
-            kicker, title, rows = f"{week_label(day)} · 전국", "지금 열리는<br>축제·공연", fresh(event_rows(events))
+            kicker, title, rows = f"{week_label(day)} · 전국", "지금 열리는<br>축제·공연", fresh(event_rows(open_now))
             foot, link = "일정은 바뀔 수 있어요<br>가기 전 주최 측 안내를 확인하세요", SITE + "/"
         if len(rows) < 3:
             print(json.dumps({"skip": True, "reason": "카드에 넣을 자료가 3건 미만"}, ensure_ascii=False))
