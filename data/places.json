@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T08:51:30+09:00",
+ "fetched_at": "2027-01-01T08:51:28+09:00",
  "source": "한국관광공사 국문 관광정보 서비스",
  "items": [
   {
@@ -579,11 +579,11 @@
    "title": "국토정중앙천문대야영장",
    "cat": "museum",
    "type": "레포츠",
-   "addr": "강원특별자치도 양구군 국토정중앙면 국토정중앙로 126",
+   "addr": "강원특별자치도 양구군 국토정중앙면 국토정중앙로 127",
    "sido": "강원",
    "sigungu": "양구군",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/35/2753235_image2_1.JPG"
   },
   {
    "id": "place-130493",
@@ -2992,7 +2992,7 @@
    "sido": "경기",
    "sigungu": "남양주시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/37/3012237_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/90/4298390_image2_1.jpg"
   },
   {
    "id": "place-3085157",
@@ -3597,7 +3597,7 @@
    "sido": "경기",
    "sigungu": "수원시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/72/3564572_image2_1.jpg"
   },
   {
    "id": "place-756625",
@@ -4378,7 +4378,7 @@
    "sido": "경기",
    "sigungu": "여주시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/84/2765684_image2_1.jpeg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/84/4298284_image2_1.jpg"
   },
   {
    "id": "place-130965",
@@ -4924,11 +4924,11 @@
    "title": "담다헌 체험교육관",
    "cat": "make",
    "type": "관광지",
-   "addr": "경기도 의정부시 송산로939번길 98",
+   "addr": "경기도 의정부시 송산로939번길 98 (산곡동)",
    "sido": "경기",
    "sigungu": "의정부시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/21/2687521_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/40/4297540_image2_1.jpg"
   },
   {
    "id": "place-3519404",
@@ -4994,7 +4994,7 @@
    "sido": "경기",
    "sigungu": "이천시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/67/4298267_image2_1.jpg"
   },
   {
    "id": "place-3064958",
@@ -5610,7 +5610,7 @@
    "sido": "경기",
    "sigungu": "하남시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/85/3085085_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/47/4298447_image2_1.jpg"
   },
   {
    "id": "place-130726",
@@ -5621,7 +5621,7 @@
    "sido": "경기",
    "sigungu": "하남시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/40/3078540_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/35/4298135_image2_1.jpg"
   },
   {
    "id": "place-131785",
@@ -5973,7 +5973,7 @@
    "sido": "경남",
    "sigungu": "거제시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/44/3007944_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/34/4297434_image2_1.jpg"
   },
   {
    "id": "place-2392994",
@@ -6754,7 +6754,7 @@
    "sido": "경남",
    "sigungu": "밀양시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/94/4297294_image2_1.jpg"
   },
   {
    "id": "place-2654508",
@@ -6963,7 +6963,7 @@
    "sido": "경남",
    "sigungu": "밀양시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/82/2988482_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/83/4297283_image2_1.jpg"
   },
   {
    "id": "place-4067660",
@@ -7359,7 +7359,7 @@
    "sido": "경남",
    "sigungu": "진주시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/93/3051993_image2_1.JPG"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/90/4297490_image2_1.jpg"
   },
   {
    "id": "place-4268533",
@@ -8987,7 +8987,7 @@
    "sido": "경북",
    "sigungu": "안동시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/26/4170626_image2_1.jpg"
   },
   {
    "id": "place-3412256",
@@ -17842,7 +17842,7 @@
    "sido": "전북",
    "sigungu": "부안군",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/00/3067100_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/19/4298219_image2_1.jpg"
   },
   {
    "id": "place-2405938",
@@ -17875,7 +17875,7 @@
    "sido": "전북",
    "sigungu": "부안군",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/39/4298339_image2_1.jpg"
   },
   {
    "id": "place-2469060",
@@ -17952,7 +17952,7 @@
    "sido": "전북",
    "sigungu": "순창군",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/40/3055640_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/40/4298140_image2_1.jpg"
   },
   {
    "id": "place-4112665",
@@ -18392,7 +18392,7 @@
    "sido": "전북",
    "sigungu": "전주시",
    "tel": "",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/05/1605605_image2_1.jpg"
+   "img": "https://tong.visitkorea.or.kr/cms/resource/06/3440306_image2_1.jpg"
   },
   {
    "id": "place-126626",
@@ -19074,7 +19074,7 @@
    "sido": "제주",
    "sigungu": "서귀포시",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/62/3071962_image2_1.jpg"
   },
   {
    "id": "place-3066990",
@@ -20779,7 +20779,7 @@
    "sido": "충북",
    "sigungu": "단양군",
    "tel": "",
-   "img": ""
+   "img": "https://tong.visitkorea.or.kr/cms/resource/07/1560707_image2_1.jpg"
   },
   {
    "id": "place-1627305",
