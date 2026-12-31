@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T16:51:01+09:00",
+ "fetched_at": "2026-12-31T08:51:30+09:00",
  "source": "한국관광공사 국문 관광정보 서비스, 한국문화정보원 한눈에보는문화정보",
  "items": [
   {
@@ -930,6 +930,23 @@
    "tel": "061-450-5473",
    "img": "https://tong.visitkorea.or.kr/cms/resource/51/4288951_image2_1.jpg",
    "url": "https://tour.muan.go.kr/tour/festival/mullet/intro",
+   "kid": false,
+   "detail_done": true
+  },
+  {
+   "id": "tour-4297746",
+   "src": "tour",
+   "kind": "축제·행사",
+   "title": "2026년 익산 제야의 종 타종행사",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "place": "",
+   "addr": "전북특별자치도 익산시 중앙로 12-39 (중앙동2가)",
+   "sido": "전북",
+   "sigungu": "익산시",
+   "tel": "063-843-8817",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/52/4297752_image2_1.jpg",
+   "url": "https://ictf.or.kr",
    "kid": false,
    "detail_done": true
   },
