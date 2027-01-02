@@ -333,5 +333,15 @@
    "seoul-XML-3557",
    "seoul-XML-3555"
   ]
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "morning",
+  "ids": [
+   "place-2607143",
+   "place-1687582",
+   "place-1943255",
+   "place-1938433"
+  ]
  }
 ]
